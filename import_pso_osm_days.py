@@ -63,6 +63,7 @@ def convert_day(source,base_convert,source_commit):
     instance['duration_matrix_s'] = matrix(source/'road_duration_min.csv',60.)
     model = instance['model']
     model['time_horizon_minutes'] = horizon
+    model['min_stops_penalty_eur_per_customer'] = 500.0
     model['day_start'] = params['day_start']
     model['hard_day_end'] = params['hard_day_end']
     model['last_delivery_by'] = params.get('last_delivery_by')
@@ -75,7 +76,7 @@ def convert_day(source,base_convert,source_commit):
         schedule_speed='PSO road_duration_min.csv multiplied by 60; no constant-speed road-time estimate',
         day_window={k:params.get(k) for k in ('day_start','hard_day_end','last_delivery_by')})
     instance['comparison_rule_alignment'] = dict(same_input_data=True,same_search_objective=False,
-        same_feasible_set=False,note='GA retains hard 10% reserve, hard max 50 and EUR 2000 shortfall; PSO defaults differ. Input alignment is not evaluator parity.')
+        same_feasible_set=False,note='GA uses EUR 500 minimum-stop shortfall, hard 10% reserve and hard max 50. PSO reserve/max-stop policies remain soft, so feasible sets still differ.')
     groups = [[] for _ in instance['vehicles']]
     for trip in instance['reference_transports']:
         groups[trip['vehicle']].append(trip['customers'])

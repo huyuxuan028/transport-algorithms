@@ -31,10 +31,10 @@ results have been uploaded.
 produced locally by that unchanged upstream generator. It lists seven
 source-file SHA-256 hashes per day, exactly in upstream's format. The
 [provenance record](data/pso_osm_test100_provenance.json) pins the commit and
-generator fingerprints. Original-run manifests are not committed upstream;
-the PSO team should compare these per-file hashes with its own manifest.
-Rebuilding a pinned generator is strong provenance but is not a substitute
-for claiming a hash comparison that has not occurred.
+generator fingerprints. The team has confirmed that the manifest is identical
+to Usama's across all 100 source days. This confirmation concerns the source
+CSVs. Updating the GA shortfall coefficient changes converted GA JSON hashes,
+not those confirmed source files.
 
 No new PSO generator code was written. On an unchanged checkout of that
 revision, run from the PSO repository:
@@ -60,15 +60,18 @@ To obtain the importer without merging a teammate's PR:
 ```powershell
 git fetch origin pull/12/head:refs/remotes/origin/pr12-importer
 git worktree add --detach generated/pr12-importer origin/pr12-importer
-python import_pso_osm_days.py --source <pso-repository>/cache/osm_days/test100 --base-importer generated/pr12-importer/import_pso_dataset.py --source-commit 5d9bdb59e65de6d88393ac187c991cc6313a40c6 --output generated/shared_pso_osm_test100
-python run_benchmark_comparison.py --manifest generated/shared_pso_osm_test100/manifest.json --output generated/pso_test100_comparison --dry-run
+python import_pso_osm_days.py --source <pso-repository>/cache/osm_days/test100 --base-importer generated/pr12-importer/import_pso_dataset.py --source-commit 5d9bdb59e65de6d88393ac187c991cc6313a40c6 --output generated/shared_pso_osm_test100_p500
+python run_benchmark_comparison.py --manifest generated/shared_pso_osm_test100_p500/manifest.json --seeds 1 2 3 4 5 --generations 666 --output generated/pso_test100_p500_g666 --jobs 8
 ```
 
-The dry run plans 600 searches: 100 days × 3 search seeds × 2 ranking arms,
-600 generations per search. It does not execute them. Omit `--dry-run` only
-after the common model and stopping protocol are agreed. Actual run counts
-and feasibility are recorded; no old 6,032-count cap truncates the 600
-generations. Raw input copies and result JSON remain under ignored paths.
+This runs **1,000 searches: 100 days × 5 search seeds × 2 ranking arms**,
+666 generations per search, population 32. Nominal evaluations are
+`32 + 666 * (32 - 2) = 20,012`, approximately PSO's 20,000 (0.06% more),
+not exactly equal. Any initialization fallback/repair evaluations are also
+counted and reported. No old 6,032-count cap truncates the run. Use a fresh
+output directory to avoid reusing old EUR 2,000-coefficient results; the
+runner rejects stale road imports and checks all source/configuration hashes.
+Raw input copies and result JSON remain under ignored paths.
 The two committed JSONs above are input manifests/provenance, not results.
 
 ## Measured parity check and remaining model mismatch
@@ -86,22 +89,23 @@ can match while the feasible set and objective do not:
 
 | Rule | Current GA | PSO defaults checked at the pinned revision |
 |---|---|---|
-| Minimum 10 stops | EUR 2,000 per missing stop | EUR 500 per missing stop |
+| Minimum 10 stops | EUR 500 per missing stop | EUR 500 per missing stop |
 | Maximum 50 stops | Hard | EUR 100 per extra stop |
 | 10% volume reserve | Hard | EUR 100 per m³ above reserved-volume line |
 
-Agree these rules before comparing objective values or feasibility rates.
-Do not change the generator, soften a GA constraint silently, or relabel an
-old result to make the methods appear comparable. The PSO runs CSV records
-20,000 evaluations for sampled runs; GA's population/generation budget is
-different and must also be agreed for an algorithm-performance comparison.
+The requested run deliberately retains GA's hard reserve and max-stop rules.
+These remaining feasible-set/objective differences must stay visible in the
+comparison; equal input data and a matched shortfall coefficient do not remove
+them. The five search seeds match PSO's 1–5, with approximately the same
+candidate-evaluation count. Different per-evaluation work and machines prevent
+equal-runtime claims. Do not relabel older EUR 2,000-coefficient results.
 
 ## Suggested reply for the group (not sent)
 
 > I checked the linked plans: they use OSM `day_5001..5100`, not the straight-line
 > `test_3001..3100` set. I rebuilt the inputs with your unchanged
-> `make_osm_days` generator at commit `5d9bdb5` and prepared the source manifest
-> for hash comparison. Our GA format adapter preserves the road matrices;
-> no dataset-generator change is needed. One saved plan reproduces your
-> EUR 1,337.0238 operating cost exactly, but our reserve/stop rules still
-> differ, so we should freeze one common rule set before the full comparison.
+> `make_osm_days` generator at commit `5d9bdb5`; the team confirmed all 100
+> source manifests match Usama's. The GA import now uses EUR 500 per missing
+> stop and retains hard 90% volume / 50-stop limits. The requested full run is
+> 100 days, both ranking arms, seeds 1–5, 666 generations. We will report actual
+> evaluation counts and the remaining hard/soft-policy differences explicitly.

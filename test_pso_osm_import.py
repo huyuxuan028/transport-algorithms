@@ -7,13 +7,15 @@ import unittest
 from pathlib import Path
 
 from import_pso_osm_days import FILES,convert_day,matrix
-from solver import schedule
+from solver import evaluate_costs,schedule,stop_limits
 from test_solver import ready
 
 
 class RoadImportTests(unittest.TestCase):
     def test_directed_road_values_and_raw_files_are_preserved(self):
         data = ready()
+        data['model'].update(volume_buffer=.1,max_stops_per_trip=50,
+                             min_stops_penalty_eur_per_customer=2000.)
         data['reference_transports'] = schedule([[[1]],[[2]],[[3,4]],[],[]],data)
         data['provenance'] = {}
         with tempfile.TemporaryDirectory() as temporary:
@@ -38,6 +40,11 @@ class RoadImportTests(unittest.TestCase):
             self.assertEqual(result['duration_matrix_s'],matrix(source/'road_duration_min.csv',60.))
             self.assertNotEqual(result['distance_matrix_m'][1][2],result['distance_matrix_m'][2][1])
             self.assertEqual(result['model']['time_horizon_minutes'],960)
+            self.assertEqual(result['model']['min_stops_penalty_eur_per_customer'],500.)
+            self.assertEqual(result['model']['volume_buffer'],.1)
+            self.assertEqual(result['model']['max_stops_per_trip'],50)
+            self.assertEqual(stop_limits(result),(1,50))
+            self.assertEqual(evaluate_costs(result['reference_transports'],result['vehicles'],result)['penalty_eur'],13000.)
             self.assertIsNone(result['model']['last_delivery_by'])
             self.assertFalse(result['comparison_rule_alignment']['same_feasible_set'])
             self.assertEqual(before,{name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in FILES})

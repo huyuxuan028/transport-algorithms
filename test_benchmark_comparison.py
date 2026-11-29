@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from run_benchmark_comparison import load_cases, run_one, verify_result
+from run_benchmark_comparison import check_road_policy,load_cases,run_one,summaries,verify_result
 from solver import schedule
 from test_solver import ready
 
@@ -44,6 +44,33 @@ class ComparisonTests(unittest.TestCase):
                 final = verify_result(data,result,0,arm,4,3)
                 self.assertTrue(final['feasible'])
 
+    def test_stale_import_and_relaxed_hard_limits_are_rejected(self):
+        data = self.instance()
+        data['model'].update(min_stops_penalty_eur_per_customer=500.,volume_buffer=.1,
+                             max_stops_per_trip=50,min_stops_per_trip=10)
+        check_road_policy(data)
+        for key,value in [('min_stops_penalty_eur_per_customer',2000.),('volume_buffer',0.),
+                          ('max_stops_per_trip',51),('stop_count_mode','hard')]:
+            changed = copy.deepcopy(data)
+            changed['model'][key] = value
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                check_road_policy(changed)
+
+    def test_completed_report_keeps_failed_searches_in_denominator(self):
+        with tempfile.TemporaryDirectory() as directory:
+            rows = {}
+            for arm,feasible in [('feasibility_first',True),('horizon_penalty_5',False)]:
+                rows['day_5001',1,arm] = dict(case='day_5001',seed=1,arm=arm,
+                    status='feasible' if feasible else 'no_feasible_solution',
+                    real_cost_eur=1000 if feasible else None,penalty_eur=0 if feasible else None,
+                    total_eur=1000 if feasible else None,evaluations=20012)
+            progress = summaries(Path(directory),rows,2)
+            self.assertEqual(progress['recorded'],2)
+            self.assertEqual(progress['feasible'],1)
+            self.assertEqual(progress['no_feasible_solution'],1)
+            self.assertIn('old_ranking_only_feasible',(Path(directory)/'paired_differences.csv').read_text())
+            self.assertTrue((Path(directory)/'REPORT.md').is_file())
+
     def test_rejects_truncated_runs_and_tampered_settings_or_costs(self):
         data = self.instance()
         result = run_one(data,0,'horizon_penalty_5',4,3)
@@ -59,6 +86,10 @@ class ComparisonTests(unittest.TestCase):
         wrong_cost['validation']['cost']['total_eur'] += 1
         with self.assertRaisesRegex(ValueError,'disagree'):
             verify_result(data,wrong_cost,0,'horizon_penalty_5',4,3)
+        wrong_count = copy.deepcopy(result)
+        wrong_count['evaluations'] += 1
+        with self.assertRaisesRegex(ValueError,'accounting'):
+            verify_result(data,wrong_count,0,'horizon_penalty_5',4,3)
 
 
 if __name__=='__main__':

@@ -13,5 +13,10 @@
   },
   "source_manifest_sha256": "fa09f2f6df25bbc5a44cad8e7a5e20fdace2ac694cfb8ca95defec22b85803aa",
   "ga_import_dependency_pr12": "caaadfeff06861e238cc21b5cee0043f38ff4d90",
-  "note": "Per-file hashes can be compared with the PSO team. Source manifest from their run is not in Git, so original-run byte parity still needs their confirmation."
+  "manifest_confirmation": {
+    "status": "confirmed",
+    "scope": "all 100 source days",
+    "evidence": "Team feedback supplied by the user: manifest compared with Usama's and identical."
+  },
+  "note": "Source manifest parity is confirmed by the team. The GA import now uses EUR 500 shortfall; its converted JSON hashes change, while the confirmed source CSV hashes stay unchanged."
 }

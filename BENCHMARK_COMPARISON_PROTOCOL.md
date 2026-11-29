@@ -23,19 +23,28 @@ constraints or a new universal interpretation of the course specification.
 The two arms are the original feasibility-first ranking and
 `horizon_penalty_eur_per_minute=5` from Subhan's merged PR11. No relocate,
 dissolve or swap operator is enabled in either arm. That isolates the
-ranking change. Defaults: population 32, 600 generations, search seeds
-0, 1 and 2. The full 100-instance comparison therefore plans 600 runs.
+ranking change. Requested defaults: population 32, 666 generations, search seeds
+1, 2, 3, 4 and 5. The full 100-instance comparison therefore plans 1,000 runs.
 The CLI rejects fewer than 600 generations or fewer than three distinct
 seeds. Source-instance seeds and search seeds are different quantities.
 
 There is no old 6,032-operation cap: keeping it would truncate the requested
-600 generations. Actual initialization/fallback evaluations and timings are
-reported. Generation-matched search is not equal CPU or wall-clock work.
+666 generations. Nominal evaluations are 20,012 per run, versus PSO's 20,000.
+Actual initialization/fallback evaluations and timings are reported rather
+than forcing the nominal count by truncating a generation. Generation-matched
+search is not equal CPU or wall-clock work.
 The priced overrun guides population selection; returned plans still pass
 the original hard horizon validator. Its search penalty is not money and
 does not relax the returned plan's feasibility requirements.
 
 ## Data preparation and dependency
+
+The team has confirmed source-manifest parity with Usama for all 100 OSM days.
+The current road adapter overrides the inherited shortfall coefficient to
+EUR 500, retaining hard 90% usable volume and a hard 50-stop limit. These
+are the requested GA settings; the remaining PSO soft-rule differences are
+intentional disclosures, not a reason to silently relax GA's hard limits.
+Regenerate converted JSONs into a new directory because their hashes change.
 
 Dorina's PR12 is still open at the time of this check. Its importer was read
 at commit `caaadfeff06861e238cc21b5cee0043f38ff4d90`; its work is not copied into
@@ -50,7 +59,7 @@ After PR12 is available, the import command is:
 python import_pso_dataset.py --batch-source <pso-repository>/instances/test --batch-output generated/dorina_pso_test
 ```
 
-## Day-rule decision remains separate from distance
+## Historical straight-line imports have separate day rules
 
 The importer preserves PSO's day-window metadata, but its default
 `time_horizon_minutes` is null. A null horizon would make the horizon-penalty
@@ -62,13 +71,20 @@ PSO source metadata currently describes a 900-minute return and a separate
 single `time_horizon_minutes` bound, not that separate cutoff. Do not claim
 full GA–PSO day-rule parity simply by specifying 900 or 960. The PR12 review
 also identifies different stop penalties and hard/soft capacity policies.
-One common model must be agreed before algorithm-level performance claims.
+Those historical straight-line rules must not be confused with the current
+OSM set's 960-minute horizon and absent last-delivery cutoff.
 
 Once those choices are explicit, a command can be configured as follows:
 
 ```powershell
 python run_benchmark_comparison.py --manifest generated/dorina_pso_test/manifest.json --horizon-minutes <agreed-minutes> --output generated/headline_comparison --jobs 8
 python run_benchmark_comparison.py --instance data/shared_pso_250_road.json --horizon-minutes 960 --output generated/road_extension_comparison --jobs 4
+```
+
+The requested full shared-road comparison is:
+
+```powershell
+python run_benchmark_comparison.py --manifest generated/shared_pso_osm_test100_p500/manifest.json --seeds 1 2 3 4 5 --generations 666 --output generated/pso_test100_p500_g666 --jobs 8
 ```
 
 Use `--dry-run` to validate inputs and create a reviewable configuration and
