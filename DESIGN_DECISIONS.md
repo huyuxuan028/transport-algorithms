@@ -1,5 +1,56 @@
 # Intentional design and evidence
 
+## Refinement v1: crossing the short-trip barrier
+
+Added optional `dissolve` to eliminate an entire short trip atomically.
+Single-customer moves can increase the penalty before a trip disappears,
+so strict acceptance prevents that sequence. Full-trip reconstruction can
+cross this barrier without accepting an incomplete or infeasible schedule.
+The construction tries four customer orderings, uses available capacity and
+remaining vehicle-day time, and submits its final schedule to the shared
+validator and full penalty-inclusive evaluator. It accepts strict improvements
+only. The original GA and relocate defaults are preserved for comparison.
+
+This is deliberately a restricted greedy neighborhood: no new trips, no
+backtracking, no temporary over-capacity, no uphill acceptance. Failure says
+only that this construction failed. Internal insertion positions are counted
+separately from construction trials. Equal trial counts are not equal work.
+All five configurations are rerun from one code snapshot in the multi-seed
+refinement experiment instead of treating old output as a fresh execution.
+The full parent is tested explicitly, alongside four subset sizes.
+
+Research connection and reading qualifications are recorded in
+[RESEARCH_AND_ALGORITHM.md](RESEARCH_AND_ALGORITHM.md#atomic-trip-elimination-new-iteration).
+
+## Current 16-hour study (2026-11-29)
+
+The implemented workday model supersedes the unlimited-day descriptions in
+the historical sections below. See [workday rules](WORKDAY_16H.md).
+`time_horizon_minutes=960` includes all travel, service and final depot returns.
+Workday excess ranks before total cost; a verified feasible supplied schedule
+protects the incumbent. This is not a proof that a fresh unseeded run will
+construct a feasible schedule.
+
+Cross-trip relocation reschedules affected physical vehicles, checks hard
+constraints, and accepts strictly lower penalty-inclusive cost. It spends
+the same combined-count budget as GA evaluations; counts have different
+computational costs. Swap stays disabled in the paired study. The two arms
+are complete search configurations with different GA/local budget allocation;
+their comparison does not isolate a free add-on operator.
+
+The full-suite runner now accepts explicit case IDs and a verified previous
+checkpoint directory, preserving its original 075–099 defaults. This avoids
+repeating already validated expensive runs. Every reused result must match
+code/configuration fingerprints, instance/initial-plan hashes and final
+schedule revalidation. `analyze_workday_paired.py` separately checks all
+200 final schedules and incumbent histories and regenerates scale tables.
+Convergence plots use combined operation counts and each run's own
+generation-0 objective; supplied-start comparisons remain separate.
+
+The full 100-case comparison uses search seed 0 only. Cases share a customer
+pool and road matrix. Neither 100 correlated instances nor monotone elite
+traces establish multi-seed reliability or a certified optimum.
+
 ## Shared stop policy and cost semantics (PR #8 and soft-stop-repair integration)
 
 Minimum 10 is soft: EUR 2,000 per missing customer in each nonempty trip.

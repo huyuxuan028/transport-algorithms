@@ -1,0 +1,5 @@
+customers,pairs,relocate_wins,ties,relocate_losses,median_objective_reduction_eur,original_zero_penalty,relocate_zero_penalty
+150-174,25,2,0,23,-33.80560000000003,25,25
+175-199,25,5,0,20,-41.096300000000156,22,19
+200-224,25,20,0,5,126045.11540000001,5,2
+225-249,25,25,0,0,124071.79310000004,0,0

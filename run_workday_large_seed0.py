@@ -32,6 +32,8 @@ def save_csv(path, rows):
 
 
 def summarize(output, records):
+    count = len(CASES)
+    first, last = min(CASES), max(CASES)
     save_csv(output/'summary.csv', [records[case, arm] for case in CASES for arm in ARMS])
     pairs = []
     for case in CASES:
@@ -55,20 +57,20 @@ def summarize(output, records):
     table = '\n'.join(
         f"| {label} | {stats[arm]['mean_real_cost_eur']:,.2f} | {stats[arm]['mean_penalty_eur']:,.2f} | "
         f"{stats[arm]['mean_total_eur']:,.2f} | {stats[arm]['mean_runtime_seconds']:.2f} | "
-        f"{stats[arm]['zero_penalty']}/25 ({stats[arm]['zero_penalty']*4}%) |"
+        f"{stats[arm]['zero_penalty']}/{count} ({stats[arm]['zero_penalty']*100/count:g}%) |"
         for arm,label in zip(ARMS,('Original GA','Relocate only')))
-    report = f"""# Budapest shared cases 075-099: seed-0 GA comparison
+    report = f"""# Budapest shared cases {first:03d}-{last:03d}: seed-0 GA comparison
 
-All 50 final schedules passed revalidation. On the penalty-inclusive
+All {2*count} final schedules passed revalidation. On the penalty-inclusive
 objective, relocate-only recorded **{counts['win']} wins, {counts['tie']} ties,
-and {counts['loss']} losses** across 25 pairs. The median paired penalty
+and {counts['loss']} losses** across {count} pairs. The median paired penalty
 reduction (original minus relocate) was **EUR {median_penalty:,.2f}**.
 
 | Arm | Mean operating cost (EUR) | Mean soft penalty (EUR) | Mean total objective (EUR) | Mean recorded runtime (s) | Zero penalty |
 |---|---:|---:|---:|---:|---:|
 {table}
 
-Cases have 225-249 addresses. Each pair shared the same verified initial
+Cases have {150+first}-{150+last} addresses. Each pair shared the same verified initial
 schedule, seed 0, population 32, a limit of 200 generations, and a cap of
 6,032 counted operations. Swap was disabled. One GA candidate evaluation
 and one cross-trip trial each debit one unit, with different computational
@@ -83,7 +85,7 @@ runs were recorded in different batches with parallel workers.
 To reproduce from the repository root, use a fresh output directory:
 
 ```powershell
-python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_large_seed0_repro --jobs 8
+python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output generated/paired_repro --cases {' '.join(map(str, CASES))} --jobs 8
 ```
 
 To resume, use the same command and output directory with `--resume`.
@@ -96,14 +98,23 @@ To resume, use the same command and output directory with `--resume`.
 
 
 def main():
+    global CASES, PREVIOUS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--instances', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--cases', type=int, nargs='+', default=list(CASES),
+                        help='Distinct suite IDs 0-99; default: 75-99')
+    parser.add_argument('--previous', type=Path, default=PREVIOUS,
+                        help='Verified relocate checkpoint directory to reuse')
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error('--jobs must be positive')
+    if len(set(args.cases)) != len(args.cases) or any(not 0 <= c < 100 for c in args.cases):
+        parser.error('--cases must be distinct IDs from 0 through 99')
+    CASES = tuple(sorted(args.cases))
+    PREVIOUS = args.previous
     manifest_raw = Path('data/shared_workday_16h_manifest.json').read_bytes()
     manifest = json.loads(manifest_raw)
     if json.loads((args.instances/'manifest.json').read_bytes()) != manifest:
@@ -184,7 +195,7 @@ def main():
                 else:
                     continue
             pending.append((case,arm))
-    print(f'25 instance hashes and initial schedules verified; {len(records)}/50 recorded; {len(pending)} pending',flush=True)
+    print(f'{len(CASES)} instance hashes and initial schedules verified; {len(records)}/{2*len(CASES)} recorded; {len(pending)} pending',flush=True)
     failures = []
     if pending:
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:
@@ -199,7 +210,7 @@ def main():
                     atomic_write(output/'failures.json',json_bytes(failures))
                     print(f'{case:03d} {arm} failed: {error}',flush=True)
                 else:
-                    print(f'{len(records)}/50 {case:03d} {arm} validated',flush=True)
+                    print(f'{len(records)}/{2*len(CASES)} {case:03d} {arm} validated',flush=True)
     atomic_write(output/'failures.json',json_bytes(failures))
     if failures:
         return 1

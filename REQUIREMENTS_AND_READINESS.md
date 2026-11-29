@@ -1,4 +1,82 @@
-# Supervisor requirements and current evidence
+# Supervisor review: current workday study
+
+Review date: 2026-11-29. The older sections below describe earlier experiments;
+their unlimited-horizon and pending-integration statements are historical.
+The current code enforces a 960-minute workday and includes cross-trip search.
+
+**Refinement update:** added optional atomic short-trip elimination, completed
+75 selected-case/seed/method runs plus five local-only controls, revalidated
+all final schedules, and passed 59 regression tests. Full-parent hybrid mean
+score is EUR 83,695.80 versus GA EUR 251,860.50, with residual EUR 82,000
+penalty. The new method is not uniformly better: GA remains better on the
+199-address case. Local-only also slightly beats hybrid on the larger
+selected cases, limiting genetic-learning claims.
+[Current evidence and attribution](WORKDAY_16H_BENCHMARK.md#refinement-v1-completed-multi-seed-ablations).
+There is now same-model random-search and operator-ablation evidence and
+three-seed evidence on five selected cases, including all 250 addresses.
+The entire 100-instance suite has not been repeated across seeds with the
+new configuration. GA–PSO alignment, human review and presentation rehearsal
+remain outstanding. No grade is certified by these results.
+
+## Repository index
+
+These four project repositories were accessible through GitHub on the review
+date. This is the known project inventory, not a claim to enumerate every
+repository belonging to every teammate.
+
+| Repository | Role | Review entry |
+|---|---|---|
+| [transport-algorithms](https://github.com/huyuxuan028/transport-algorithms) | GA, evaluator, road integration, experiments | This README; `solver.py`; `cross_trip_search.py` |
+| [transport-generator](https://github.com/huyuxuan028/transport-generator) | Original generator and shared schema | Generator README; current frozen suite is built here by `build_workday_suite.py` |
+| [transport-findings](https://github.com/huyuxuan028/transport-findings) | Research and original formulation | Read alongside this repository's newer research and decisions |
+| [industrial-transport](https://github.com/xsilentkiller/industrial-transport) | PSO team's code and shared source input | Same instance hashes, evaluator and budgets required for comparison |
+
+## Acceptance evidence and remaining gaps
+
+| Instructor requirement | Concrete evidence | Remaining acceptance gap |
+|---|---|---|
+| See all repositories | Linked inventory above | Team confirms no additional project repos and checks supervisor access |
+| Collaboration within/between teams | Shared PSO input and frozen hashes; existing git commits; documented contributions below | Human peer review, PSO output handoff and rehearsal are still required |
+| Complete constraints at scale | 100 original-GA schedules; full paired runner; independent schedule validation | Only the stated model is covered; no 3D packing, rests, truck restrictions or time windows |
+| Stable convergence | Generation histories plus count-aligned size-group plots; report flat incumbents explicitly | A flat trace is stagnation evidence, not quality certification; full-suite repeated search seeds still needed |
+| Research and decisions | [Research audit](RESEARCH_AND_ALGORITHM.md), [references](REFERENCES.md), [decisions](DESIGN_DECISIONS.md) | Full-paper reading and team understanding cannot be certified by code |
+| Acceptable presentation | [Current talk](PRESENTATION.md), generated standalone slide deck and figures | Team rehearses timing and each member explains their work |
+
+Current constraints: exact-once delivery, indivisible demand, fixed physical
+fleet, payload and buffered volume, sequential depot trips, maximum 50 stops,
+and final return by minute 960 are hard rules. Minimum 10 stops is soft at
+EUR 2,000 per missing stop. Regular wages cover 480 minutes, then double pay.
+A 16-hour cap is an experimental rule; this does not establish realistic
+driver rest compliance. Soft penalties are search scores, not cash expenses.
+
+## Collaboration evidence and handoff
+
+Existing records credit HU Yuxuan with road integration, schedule audit,
+workday suite and benchmark reporting; Subhan with soft-stop repair and GA
+experiments; Dorina with cost separation. These are historical documented
+contributions, not newly requested reviews or fabricated acknowledgments.
+Show relevant commits and ask each author to explain their own change.
+
+For the PSO handoff supply the manifest, all 100 case JSONs, the checksum of
+the road attachment, the same validated initial routes, cost rules, and seed /
+budget settings. Request per-run final routes, cost components, timings and
+best-so-far histories. Validate PSO routes with `validate_solution` before
+comparing. No new PSO runs or cross-team messages were performed in this pass.
+GA evaluations and relocation trials have different costs; agree an additional
+wall-time protocol before claiming a speed advantage.
+
+The PSO team's [current README](https://github.com/xsilentkiller/industrial-transport/blob/main/README.md)
+was inspected on 2026-11-29. It documents a soft 90–100% volume band,
+EUR 500 per missing stop and a soft excess-stop penalty. Our study enforces
+the 10% reserve and maximum 50 as hard constraints and uses EUR 2,000 per
+missing stop. Their [road parameters](https://github.com/xsilentkiller/industrial-transport/blob/main/data/road_ga/params.json)
+confirm 08:00–24:00 but do not alone resolve all penalty defaults. Their
+100-day experiments also use different instance-generation protocols from
+our 150–249-address subsets. Reusing a parent road input does not make these
+experiments directly comparable. Freeze one agreed configuration before a
+new joint benchmark; preserve existing results under their original labels.
+
+## Earlier supervisor requirements and evidence
 
 | Requirement | Evidence | Remaining work |
 |---|---|---|

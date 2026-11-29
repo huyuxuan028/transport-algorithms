@@ -245,3 +245,24 @@ A matrix gives distances/times; detailed route geometry needs a separate directi
 request or the same local graph. The measured results here use local OSM, not ORS.
 
 The team-supplied additional literature list is integrated as R7–R31 above.
+
+## Additional mechanism audit: atomic trip elimination
+
+**Paul Shaw (1998).** Using Constraint Programming and Local Search Methods
+to Solve Vehicle Routing Problems. CP 1998, LNCS 1520, pp. 417–431.
+[DOI](https://doi.org/10.1007/3-540-49481-2_30) ·
+[author paper copy](https://neo.lcc.uma.es/radi-aeb/WebVRP/data/articles/CP4VRPshaw98.pdf).
+Abstract/introduction inspected on 2026-11-29, after our atomic-elimination
+implementation. Relevant connection: remove a set of visits and reinsert them.
+Our implementation uses deterministic greedy reconstruction; it does not use
+the paper's constraint-based tree search, discrepancy strategy or dynamic
+removal mechanism. Not a full reading or reproduction claim.
+
+**Stefan Ropke and David Pisinger (2006).** An Adaptive Large Neighborhood
+Search Heuristic for the Pickup and Delivery Problem with Time Windows.
+Transportation Science 40(4), 455–472.
+[Publisher / DOI](https://doi.org/10.1287/trsc.1050.0135).
+Publisher abstract inspected on 2026-11-29. Relevant connection: selection
+among competing subheuristics based on historical performance. Our operator
+alternation is fixed, with no learned weights; do not label it full ALNS.
+Team full-paper reading remains outstanding.

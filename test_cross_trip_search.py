@@ -123,7 +123,7 @@ class CrossTripSearchTests(unittest.TestCase):
 
     def test_operator_toggles_and_combined_budget(self):
         instance, original = self.candidate([300]*6, [[[1,2,3]],[[4,5,6]],[],[],[]], minimum=10)
-        for operator in ('relocate','swap'):
+        for operator in ('relocate','swap','dissolve'):
             with self.subTest(operator=operator):
                 result = solve(instance, objective='cost', population=4, generations=3,
                                initial_transports=original['transports'], evaluation_budget=9,
@@ -133,6 +133,47 @@ class CrossTripSearchTests(unittest.TestCase):
                 self.assertEqual(result['combined_evaluations'], 9)
                 self.assertEqual(result['evaluations']+result['local_trials'], 9)
                 self.assertTrue(result['validation']['feasible'])
+
+    def test_atomic_elimination_crosses_single_move_penalty_barrier(self):
+        groups = [[[1,2]], [list(range(3,13))], [], [], []]
+        instance, original = self.candidate([1]*12, groups, minimum=10, demand=.1)
+        search = CrossTripSearch(instance, None, None, ['relocate'])
+        search.reset(original)
+        self.assertIsNone(search.try_move('relocate', ((0,0),0,(1,0),0)))
+        elimination = CrossTripSearch(instance, None, None, ['dissolve'])
+        improved = elimination.improve(original, 1)
+        final = validate_solution(instance, improved['transports'])
+        self.assertEqual(final['cost']['penalty_eur'], 0)
+        self.assertEqual(final['trips'], 1)
+        self.assertEqual(original['cost']['penalty_eur'], 16000)
+        self.assertEqual(original['transports'][0]['customers'], [1,2])
+        self.assertGreater(elimination.elimination_work['insertion_positions'], 0)
+        self.assertEqual(elimination.trials, 1)
+
+    def test_elimination_failure_preserves_original_and_respects_horizon(self):
+        instance, original = self.candidate([100,100,450,450], [[[1,2]],[[3,4]],[],[],[]], minimum=10)
+        elimination = CrossTripSearch(instance, None, None, ['dissolve'])
+        # Neither complete trip fits the other vehicle's remaining day.
+        self.assertIs(elimination.improve(original, 8), original)
+        self.assertEqual(elimination.elimination_work['construction_failures'], 8)
+        self.assertEqual(original['transports'][0]['customers'], [1,2])
+        self.assertTrue(validate_solution(instance, original['transports'])['feasible'])
+
+    def test_elimination_cannot_evade_volume_reserve_or_maximum_stops(self):
+        for restriction in ('reserve','max_stops'):
+            with self.subTest(restriction=restriction):
+                n = 12 if restriction == 'reserve' else 52
+                demand = .1 if restriction == 'reserve' else .01
+                instance, original = self.candidate([1]*n,
+                    [[[1,2]],[list(range(3,n+1))],[],[],[]], minimum=10, demand=demand)
+                if restriction == 'reserve':
+                    instance['model']['volume_buffer'] = .1
+                    for vehicle in instance['vehicles']:
+                        vehicle['volume_m3'] = 1.05/.9
+                validate_solution(instance, original['transports'])
+                elimination = CrossTripSearch(instance, None, None, ['dissolve'])
+                self.assertIs(elimination.improve(original, 4), original)
+                self.assertEqual(elimination.counts['dissolve']['accepted'], 0)
 
 
 if __name__ == '__main__':

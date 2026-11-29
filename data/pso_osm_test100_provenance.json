@@ -1,0 +1,22 @@
+{
+  "source_repository": "https://github.com/xsilentkiller/industrial-transport",
+  "source_commit": "5d9bdb59e65de6d88393ac187c991cc6313a40c6",
+  "generator": "experiments/make_osm_days.py",
+  "set": "test100",
+  "names": "day_5001..day_5100",
+  "distance_metric": "OSM road distances and durations",
+  "dataset_generator_modified": false,
+  "generator_sha256": {
+    "experiments/make_osm_days.py": "e000ba1d1b2da6dfd2bb04af80534c83dbe1cd6f5d35f906ce77f884d7d52ef4",
+    "experiments/make_road_instances.py": "b50ec7cd09f8daf5cfe9d0c825a5af9faee029efbc95d7c40f71f63ddc2f78fb",
+    "experiments/make_instances.py": "3fd3b8925ed8c1601ad49152dcc692530c80ca27515a0935cd8559c3fdbaab84"
+  },
+  "source_manifest_sha256": "fa09f2f6df25bbc5a44cad8e7a5e20fdace2ac694cfb8ca95defec22b85803aa",
+  "ga_import_dependency_pr12": "caaadfeff06861e238cc21b5cee0043f38ff4d90",
+  "manifest_confirmation": {
+    "status": "confirmed",
+    "scope": "all 100 source days",
+    "evidence": "Team feedback supplied by the user: manifest compared with Usama's and identical."
+  },
+  "note": "Source manifest parity is confirmed by the team. The GA import now uses EUR 500 shortfall; its converted JSON hashes change, while the confirmed source CSV hashes stay unchanged."
+}

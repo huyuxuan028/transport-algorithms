@@ -1,4 +1,71 @@
-# Shared road benchmark update
+# Shared PSO comparison: identify the exact test100 input
+
+The newly supplied PSO `comparison/test100/plans` link identifies the OSM
+road set **day_5001..day_5100**, not straight-line test_3001..3100 or our
+older road subsets. Start with [shared input provenance and manifest](SHARED_PSO_TEST100.md).
+The distance identity of that linked comparison is established; shared
+source manifest has been confirmed identical to Usama's for all 100 days.
+The requested GA run uses EUR 500 shortfall, hard 90% usable volume and a
+hard 50-stop maximum; remaining differences from PSO are documented. The road studies
+below retain their original scope and do not establish GA–PSO superiority.
+The explicit-source,
+five-seed/666-generation ranking comparison is documented in
+[BENCHMARK_COMPARISON_PROTOCOL.md](BENCHMARK_COMPARISON_PROTOCOL.md).
+It supports both Dorina's straight-line PR12 imports and the verified PSO
+OSM-day manifest, as well as explicit extension inputs.
+
+# Road extension: 100-case, 16-hour benchmark
+
+## Refinement: atomic trip elimination and repeated-search baselines
+
+The optional `dissolve` operator reconstructs a short trip as an atomic move,
+accepting only a complete, validated improvement. Default GA behavior stays
+unchanged. The new multi-seed study compares random search, GA, relocate,
+dissolve, and both operators, on four subset sizes and the full 250-address
+parent. Every arm uses the same supplied feasible start within a case.
+
+```powershell
+python run_workday_refinement.py --output results/workday_16h_refinement_v1 --jobs 8
+python run_workday_local_control.py --results results/workday_16h_refinement_v1
+python analyze_workday_refinement.py --results results/workday_16h_refinement_v1
+python plot_workday_refinement.py --results results/workday_16h_refinement_v1
+python build_workday_presentation.py --refinement results/workday_16h_refinement_v1
+```
+
+Use a fresh output directory, or `--resume` with the same settings and source
+files. Defaults plan 75 runs (5 cases × 3 search seeds × 5 configurations).
+Construction trials examine multiple insertions; their work is reported
+separately. This is not an equal-wall-time or GA–PSO comparison. Read the
+generated report before choosing a configuration.
+
+The local-only control runs both neighborhoods without genetic offspring,
+using the same supplied plan and operation ceiling. It is deterministic,
+and can stop early when its enumerated neighborhood is exhausted. Compare
+it against every hybrid seed to assess whether evolution actually helps.
+
+## Completed 100-case paired study
+
+The current workday study uses 100 frozen Budapest road instances (150–249
+addresses), a fixed five-vehicle fleet and a hard 960-minute return limit.
+Start with [requirements and repository index](REQUIREMENTS_AND_READINESS.md),
+[benchmark protocol](WORKDAY_16H_BENCHMARK.md), and
+[presentation](PRESENTATION.md). Earlier unlimited-horizon experiments below
+are historical and use a different problem definition.
+
+Full paired results and their independent audit are generated with:
+
+```powershell
+python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_full_paired_seed0 --previous results/workday_16h_large_seed0 --cases (0..99) --jobs 8
+python analyze_workday_paired.py --instances generated/shared_workday_16h_pilot_local --results results/workday_16h_full_paired_seed0 --figures
+```
+
+Use a fresh output directory for a new run; add `--resume` to resume one.
+The audit fails if a checkpoint is missing or its schedule, costs, input
+hashes or incumbent history do not agree. Matplotlib is optional for solving
+and required for `--figures`. Generated instances require the frozen road
+attachment; see [WORKDAY_16H.md](WORKDAY_16H.md).
+
+# Shared road benchmark update (earlier stage)
 
 The active collaboration target is the PSO-team input `data/shared_pso_250.json`,
 with 250 Budapest customers and the fixed 2 Caddy / 2 Sprinter / 1 MAN fleet.

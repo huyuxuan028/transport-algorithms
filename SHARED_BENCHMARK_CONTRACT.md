@@ -1,5 +1,12 @@
 # Shared benchmark contract: review proposal
 
+**Current clarification:** the GA workday experiments enforce a hard 960-minute
+return limit. The recorded PR #8 policy below is a historical alignment target,
+not proof that today's PSO configuration uses the same reserve and stop rules.
+The differences checked on 2026-11-29 are listed in
+[the current readiness audit](REQUIREMENTS_AND_READINESS.md). Both teams must
+confirm one frozen configuration before a fresh algorithm-level comparison.
+
 For the current GA 16-hour rules and the questions pending confirmation with
 PSO, see the [workday evaluator and initialization audit](WORKDAY_16H_SEED_COMPARISON.md#shared-rules-to-confirm-with-pso).
 The experiment protocols below document earlier runs.
@@ -14,7 +21,7 @@ The source distance matrix is haversine times 1.3. The road extension is
 Both teams must freeze and use exactly the same road file and checksum before
 reporting a GA-versus-PSO comparison. Adopting the same addresses alone is insufficient.
 
-## Current shared policy: PR #8 stop and cost rule
+## Recorded policy: PR #8 stop and cost rule
 
 The shared benchmark uses a fixed available fleet (idle vehicles permitted),
 indivisible orders, exact-once delivery, depot return on each trip, sequential
@@ -56,10 +63,12 @@ policy, EUR 2,000 coefficient, input checksum, real cost, penalty and total scor
 The original source model was preserved; the old runner recorded its hard-mode
 override. Those artifacts do not prove alignment with the current shared rule.
 
-No geometric packing, release times, time windows, daily/weekly horizon, rest
-scheduling, live traffic, turn-restriction relations or HGV-specific clearance
-is implemented. These exclusions require team/supervisor agreement; this document
-is a proposal and evidence record, not proof of that agreement.
+At the time of these historical experiments, no daily horizon was enforced.
+The current workday model now enforces 960 minutes; it still omits geometric
+packing, release times, customer time windows, weekly/rest scheduling, live
+traffic, turn-restriction relations and HGV-specific clearance. Required
+exclusions need team/supervisor agreement; this document is a proposal and
+evidence record, not proof of that agreement.
 
 Neutral initialization is independent of the PSO published best plan. The original published approximate-matrix PSO cost is historical only.
 The fixed reference plan has now been rescheduled and re-evaluated on the road
