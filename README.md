@@ -1,4 +1,26 @@
-# Shared road benchmark update
+# Current delivery: 100-case, 16-hour benchmark
+
+The current workday study uses 100 frozen Budapest road instances (150–249
+addresses), a fixed five-vehicle fleet and a hard 960-minute return limit.
+Start with [requirements and repository index](REQUIREMENTS_AND_READINESS.md),
+[benchmark protocol](WORKDAY_16H_BENCHMARK.md), and
+[presentation](PRESENTATION.md). Earlier unlimited-horizon experiments below
+are historical and use a different problem definition.
+
+Full paired results and their independent audit are generated with:
+
+```powershell
+python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_full_paired_seed0 --previous results/workday_16h_large_seed0 --cases (0..99) --jobs 8
+python analyze_workday_paired.py --instances generated/shared_workday_16h_pilot_local --results results/workday_16h_full_paired_seed0 --figures
+```
+
+Use a fresh output directory for a new run; add `--resume` to resume one.
+The audit fails if a checkpoint is missing or its schedule, costs, input
+hashes or incumbent history do not agree. Matplotlib is optional for solving
+and required for `--figures`. Generated instances require the frozen road
+attachment; see [WORKDAY_16H.md](WORKDAY_16H.md).
+
+# Shared road benchmark update (earlier stage)
 
 The active collaboration target is the PSO-team input `data/shared_pso_250.json`,
 with 250 Budapest customers and the fixed 2 Caddy / 2 Sprinter / 1 MAN fleet.

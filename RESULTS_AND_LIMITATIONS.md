@@ -1,5 +1,21 @@
 # Shared-road results and limitations
 
+## Current 100-case workday extension — 2026-11-29
+
+The original 100-instance GA suite was already finished. Its relocate-only
+comparison now covers the same 100 instances: all 200 final schedules were
+revalidated. Relocate won 52 pairs and lost 48, with 25/25 wins at 225–249
+addresses. Zero penalties: original 52/100, relocate 46/100. Lower mean score
+does not imply consistently better solutions or cash savings. Original
+incumbents stayed flat in 47 cases; all relocate runs improved after their
+initialization. Repeated search seeds and a fair GA–PSO benchmark remain
+outstanding. The currently documented PSO reserve/stop rules differ.
+
+See [full protocol and results](WORKDAY_16H_BENCHMARK.md),
+[audit](results/workday_16h_full_paired_seed0/analysis/audit_totals.json) and
+[current presentation](PRESENTATION.md). Older sections below refer to earlier
+problem definitions and experiment stages.
+
 ## Current study: soft minimum, hard maximum
 
 Subhan ran the experiments on branch `feature/Subhan/soft-stop-repair`, frozen

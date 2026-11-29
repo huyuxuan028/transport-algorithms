@@ -1,0 +1,23 @@
+{
+  "pairs": 100,
+  "wins": 52,
+  "ties": 0,
+  "losses": 48,
+  "median_penalty_reduction_eur": 0.0,
+  "original": {
+    "zero_penalty": 52,
+    "reused": 100,
+    "mean_real_cost_eur": 1340.637952,
+    "mean_penalty_eur": 119220.0,
+    "mean_total_eur": 120560.637952,
+    "mean_runtime_seconds": 91.86142869999632
+  },
+  "relocate_only": {
+    "zero_penalty": 46,
+    "reused": 25,
+    "mean_real_cost_eur": 1339.756679,
+    "mean_penalty_eur": 68180.0,
+    "mean_total_eur": 69519.756679,
+    "mean_runtime_seconds": 40.86323755899677
+  }
+}

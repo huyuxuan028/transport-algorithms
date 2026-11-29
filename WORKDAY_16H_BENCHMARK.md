@@ -1,5 +1,56 @@
 # Budapest 16-hour workday benchmark
 
+## Completed full paired extension — 2026-11-29
+
+The original 100-case run was already complete. The relocate comparison is
+now also complete for cases 000–099: **200/200 schedules independently
+revalidated**, including capacities, reserve, fixed fleet, exact coverage,
+maximum stops and the 960-minute horizon. Reused 100 original and 25 relocate
+checkpoints and executed the 75 missing relocate runs. Search seed is 0.
+
+| Arm | Mean operating EUR | Mean penalty EUR | Mean total EUR | Zero penalty |
+|---|---:|---:|---:|---:|
+| Original GA | 1,340.64 | 119,220.00 | 120,560.64 | 52/100 |
+| Relocate only | 1,339.76 | 68,180.00 | 69,519.76 | 46/100 |
+
+| Addresses | Relocate wins / ties / losses | Original / relocate zero penalty |
+|---|---:|---:|
+| 150–174 | 2 / 0 / 23 | 25 / 25 |
+| 175–199 | 5 / 0 / 20 | 22 / 19 |
+| 200–224 | 20 / 0 / 5 | 5 / 2 |
+| 225–249 | 25 / 0 / 0 | 0 / 0 |
+
+Overall relocate won 52 pairs and lost 48; its lower mean objective is
+dominated by reduced penalties on larger cases. It has fewer zero-penalty
+solutions overall, so it is not uniformly better. All 100 relocate traces
+improved after initialization; 47 original traces remained flat. The largest
+validated final return was 959.949993 minutes across the 200 schedules.
+These are incumbent-progress observations, not a proof of high-quality
+convergence, repeat-seed reliability, or global optimality.
+
+Evidence: [full paired report](results/workday_16h_full_paired_seed0/REPORT.md),
+[per-run summary](results/workday_16h_full_paired_seed0/summary.csv),
+[paired differences](results/workday_16h_full_paired_seed0/paired_deltas.csv),
+[independent audit](results/workday_16h_full_paired_seed0/analysis/audit.csv),
+[audit totals](results/workday_16h_full_paired_seed0/analysis/audit_totals.json),
+[size groups](results/workday_16h_full_paired_seed0/analysis/size_groups.csv),
+[convergence figure](results/workday_16h_full_paired_seed0/analysis/convergence.png)
+and [offline slides](results/workday_16h_full_paired_seed0/PRESENTATION.html).
+Raw checkpoints are retained in that results directory locally; no commit
+or remote upload is implied by this update.
+
+```powershell
+python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_full_paired_seed0 --previous results/workday_16h_large_seed0 --cases (0..99) --jobs 8
+python analyze_workday_paired.py --instances generated/shared_workday_16h_pilot_local --results results/workday_16h_full_paired_seed0 --figures
+python build_workday_presentation.py
+```
+
+Use a new output directory to start afresh, or `--resume` with the original
+directory. Solving uses the standard library; figure generation requires
+matplotlib. The analysis script regenerates its own audit tables and figures.
+The historical sections below retain the earlier reporting scope and PR-file
+selection; that selection does not describe this new local extension.
+
 ## Scope and protocol
 
 The shared Budapest suite contains 100 frozen road instances with 150–249

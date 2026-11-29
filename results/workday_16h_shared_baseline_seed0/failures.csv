@@ -1,0 +1,1 @@
+case,customers,status,feasible,initial_max_vehicle_minutes,real_cost_eur,penalty_eur,total_eur,short_trips,max_vehicle_minutes,evaluations,runtime_seconds,local_trials,instance_sha256,initial_plan_sha256,error
