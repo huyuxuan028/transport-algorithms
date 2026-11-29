@@ -66,7 +66,8 @@ During our team scrum, the following architectural difference was highlighted:
 |---|---|---|
 | Shift Length | 8.0 h (480 min) | 8.0 h (480 min) |
 | Overtime Multiplier | 2.0x regular wage | 2.0x regular wage |
-| Min / Max Stops | Min 10 (soft, 2,000 EUR/missing), Max 50 (hard) | Min 10 (soft, 2,000 EUR/missing), Max 50 (hard) |
-| Day Horizon | Single bound: 16.0 h (960 min, 08:00–24:00) | `hard_day_end: 23:00` (15 h / 900 min) + `last_delivery_by: 22:00` (14 h / 840 min) |
+| Min / Max Stops | Min 10 (soft, 500 EUR/missing on shared benchmark; legacy importer default 2,000), Max 50 (hard) | Min 10 (soft, 500 EUR/missing), Max 50 (soft, 100 EUR/extra) |
+| 10% Volume Reserve | Hard (90% usable volume) | Soft (100 EUR/m³ above 90% usable volume) |
+| Day Horizon | Single bound: 16.0 h (960 min, 08:00–24:00) | `hard_day_end: 23:00` (15 h / 900 min) + `last_delivery_by: 22:00` (14 h / 840 min) on historical set; `24:00` (16 h / 960 min) on OSM road set |
 
 We are ready to cross-score plans under whichever day-rule option both teams agree upon once GA's post-fix runs on the 100 instances are produced.
