@@ -1,5 +1,27 @@
 # Intentional design and evidence
 
+## Refinement v1: crossing the short-trip barrier
+
+Added optional `dissolve` to eliminate an entire short trip atomically.
+Single-customer moves can increase the penalty before a trip disappears,
+so strict acceptance prevents that sequence. Full-trip reconstruction can
+cross this barrier without accepting an incomplete or infeasible schedule.
+The construction tries four customer orderings, uses available capacity and
+remaining vehicle-day time, and submits its final schedule to the shared
+validator and full penalty-inclusive evaluator. It accepts strict improvements
+only. The original GA and relocate defaults are preserved for comparison.
+
+This is deliberately a restricted greedy neighborhood: no new trips, no
+backtracking, no temporary over-capacity, no uphill acceptance. Failure says
+only that this construction failed. Internal insertion positions are counted
+separately from construction trials. Equal trial counts are not equal work.
+All five configurations are rerun from one code snapshot in the multi-seed
+refinement experiment instead of treating old output as a fresh execution.
+The full parent is tested explicitly, alongside four subset sizes.
+
+Research connection and reading qualifications are recorded in
+[RESEARCH_AND_ALGORITHM.md](RESEARCH_AND_ALGORITHM.md#atomic-trip-elimination-new-iteration).
+
 ## Current 16-hour study (2026-11-29)
 
 The implemented workday model supersedes the unlimited-day descriptions in

@@ -1,4 +1,34 @@
-# Current presentation — 100-case workday study
+# Current presentation — refinement and 100-case evidence
+
+Latest: [extended offline slide deck](results/workday_16h_refinement_v1/PRESENTATION.html),
+with the completed 75-run repeated-search study, five local-only controls,
+current full-250 dataset/schedule/capacity figures and Chinese speaker notes.
+Use it for the current findings. The earlier nine-slide deck below is the
+preserved 100-case study snapshot. Rehearse the extended deck for about
+12–15 minutes, or select a shorter path and retain the figures as backup.
+
+The refinement extension adds an optional short-trip elimination operator,
+same-model random/GA baselines and three-seed ablations on four subsets and
+the full 250-address parent. Generate the extended deck after all runs finish:
+
+```powershell
+python run_workday_local_control.py --results results/workday_16h_refinement_v1
+python analyze_workday_refinement.py --results results/workday_16h_refinement_v1
+python plot_workday_refinement.py --results results/workday_16h_refinement_v1
+python build_workday_presentation.py --refinement results/workday_16h_refinement_v1
+```
+
+This writes a separate `results/workday_16h_refinement_v1/PRESENTATION.html`,
+preserving the earlier 100-case snapshot. Show mean and spread, residual
+penalties and failed improvement claims, alongside the new mechanism.
+See [Chinese explanation prompts](STUDY_GUIDE_ZH.md). Human understanding
+and collaboration still need demonstration by the team.
+
+The extended deck also includes a learning-off control when its outputs
+are present. Explain whether genetic offspring actually improve on the
+same neighborhoods alone. A local-only win is a finding to discuss, not
+a result to omit. The control has one deterministic run per case, not
+three independent runs.
 
 Use the generated [offline slide deck](results/workday_16h_full_paired_seed0/PRESENTATION.html)
 for the current talk. It has nine slides, embedded figures, keyboard navigation,

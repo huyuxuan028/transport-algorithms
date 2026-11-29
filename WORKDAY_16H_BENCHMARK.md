@@ -1,5 +1,70 @@
 # Budapest 16-hour workday benchmark
 
+## Refinement v1: completed multi-seed ablations
+
+Added optional atomic short-trip elimination (`dissolve`). All **75/75**
+search runs completed and passed separate checkpoint/schedule/history audit:
+cases 000, 049, 074, 099 and the full 250-address parent; seeds 0–2; random
+search, GA, GA + relocate, GA + dissolve and GA + both. Five additional
+deterministic local-only controls also passed final schedule validation.
+Regression suite: 59 tests passed. This is a new selected-case study, not a
+repeat of the entire 100-instance suite across three seeds.
+
+Full 250-address means over three search seeds:
+
+| Configuration | Operating EUR | Soft penalty EUR | Total objective EUR |
+|---|---:|---:|---:|
+| GA | 1,860.50 | 250,000 | 251,860.50 |
+| GA + relocate | 1,861.13 | 234,000 | 235,861.13 |
+| GA + dissolve | 1,738.22 | 160,000 | 161,738.22 |
+| GA + both | 1,695.80 | 82,000 | 83,695.80 |
+
+The combined method reduced the full-parent total objective by about 66.8%
+relative to GA; its operating estimate fell by about 8.9%. All three hybrid
+seeds returned the same final score. This is preliminary repeated-search
+evidence, influenced by deterministic seeding and neighborhoods. Ten short
+trips and EUR 82,000 penalty remain; the longest vehicle day is 946.657771
+minutes. Identical seeds' outcomes do not prove broad stability or optimality.
+
+Across the 15 matched case/seed pairs, hybrid won 10 and lost 5 versus GA;
+won 14 and lost 1 versus relocate; won all 15 versus the same-decoder random
+baseline. On 199 addresses GA reached zero penalty, whereas hybrid retained
+EUR 18,000. Keeping the operator optional avoids replacing a configuration
+that is better on some cases.
+
+**Attribution limit:** local-only total on the full parent was EUR 83,694.8216,
+slightly below hybrid. It also beat hybrid on 199, 224 and 249 addresses;
+hybrid won on 150 addresses. Against all hybrid seeds this gives 3 hybrid
+wins and 12 losses. There is one deterministic control per case, not 15
+independent control runs. Large-case gains mainly demonstrate the neighborhood,
+not measured evolutionary benefit. Next work should target budget scheduling
+and residual penalties before claiming a strong GA.
+
+All arms share the same supplied feasible start and count ceiling. Different
+operation costs and parallel timings preclude equal-wall-time claims. This
+is exploratory, overlapping data; case 099 seed 0 was used for development.
+No GA–PSO or certified optimality claim.
+
+[Experiment report](results/workday_16h_refinement_v1/REPORT.md) ·
+[paired findings](results/workday_16h_refinement_v1/analysis/FINDINGS.md) ·
+[audit totals](results/workday_16h_refinement_v1/analysis/audit_totals.json) ·
+[aggregates](results/workday_16h_refinement_v1/aggregates.csv) ·
+[local-only control](results/workday_16h_refinement_v1/local_control/summary.csv) ·
+[extended presentation](results/workday_16h_refinement_v1/PRESENTATION.html)
+
+```powershell
+python run_workday_refinement.py --output results/workday_16h_refinement_v1 --jobs 8
+python run_workday_local_control.py --results results/workday_16h_refinement_v1
+python analyze_workday_refinement.py --results results/workday_16h_refinement_v1
+python plot_workday_refinement.py --results results/workday_16h_refinement_v1
+python build_workday_presentation.py --refinement results/workday_16h_refinement_v1
+```
+
+Use a fresh output directory or `--resume` with the exact original settings
+and source files. Refinement outputs retain all raw checkpoints locally.
+New figures show the actual current full-parent schedule, loads and dataset.
+The route illustration is explicitly schematic, not street geometry.
+
 ## Completed full paired extension — 2026-11-29
 
 The original 100-case run was already complete. The relocate comparison is

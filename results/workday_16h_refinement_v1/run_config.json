@@ -1,0 +1,33 @@
+{
+  "cases": [
+    0,
+    49,
+    74,
+    99,
+    250
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    "random",
+    "ga",
+    "ga_relocate",
+    "ga_dissolve",
+    "ga_relocate_dissolve"
+  ],
+  "population": 32,
+  "generations": 200,
+  "evaluation_budget": 6032,
+  "python": "3.11.9",
+  "seed_plan_sha256": "5ab70229f0ecf5f806547935e1703ebc30a280ccf5b129ac2074d63b3b498d6c",
+  "manifest_sha256": "f1d4e16ded3be8601f54ced9254a5d5e4cca964aeacc95af316d7a56c67f44df",
+  "source_files": {
+    "solver.py": "742ed89a31009ebf62cc7afa0017089f539a2c0b6cff407d49aa13156cf94c07",
+    "cross_trip_search.py": "bb006af8ab0118c5eb80e9f8fb12b4ded2a24dd8a05e246851df78b5416ff74f",
+    "trip_elimination.py": "a5d859034bc0767bfdd9994daf45e76e04a2c8800273e7f602d45847381607dd",
+    "run_workday_refinement.py": "e1e587f2ad8d5469913b39ddcacb302e66c401148eaf44c7c0ac66fbea3fcd46"
+  }
+}

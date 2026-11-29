@@ -1,5 +1,28 @@
 # Shared-road results and limitations
 
+## Refinement v1: improvement with a measured attribution limit
+
+The new optional short-trip elimination operator was evaluated in 75 runs:
+five selected cases including the full 250-address parent, three search
+seeds, five configurations. All final schedules and histories passed the
+checkpoint audit; five additional local-only schedules passed validation.
+The 59-test regression suite passes.
+
+On the full parent, original GA mean operating cost / penalty / total is
+EUR 1,860.50 / 250,000 / 251,860.50. Combined relocate + dissolve gives
+EUR 1,695.80 / 82,000 / 83,695.80. All three hybrid seeds have the same
+final score, but ten short trips remain. The local-only control scores
+EUR 83,694.8216, slightly better, so the big-case improvement is not evidence
+of useful genetic learning. Hybrid beats GA in 10/15 selected case/seed
+pairs and loses 5/15; it is particularly worse on the 199-address case.
+
+Read [full findings](results/workday_16h_refinement_v1/analysis/FINDINGS.md)
+and [current extended slides](results/workday_16h_refinement_v1/PRESENTATION.html).
+This is exploratory selected-case evidence; no full-suite repeated-seed,
+held-out, equal-wall-time, optimality or fair GA–PSO result is claimed.
+The algorithm remains a research prototype with residual solution-quality
+and evolutionary-contribution weaknesses.
+
 ## Current 100-case workday extension — 2026-11-29
 
 The original 100-instance GA suite was already finished. Its relocate-only

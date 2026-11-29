@@ -74,6 +74,7 @@ class CrossTripSearch:
         self.relocate_screened_route_pairs = dict.fromkeys(('max_stops','usable_volume','min_stops'), 0)
         self.incumbent = None
         self.next_operator = 0
+        self.elimination_work = dict(insertion_positions=0, construction_failures=0)
 
     @property
     def trials(self):
@@ -87,11 +88,23 @@ class CrossTripSearch:
             vehicle = trip['vehicle']
             self.groups[vehicle].append(trip['customers'])
             self.vehicle_trips[vehicle].append(trip)
-        self.moves = {op: move_indices(self.groups,self.instance,candidate['fleet'],self.volume_buffer,op,
-                                      self.relocate_screened_route_pairs)
-                      for op in self.operators}
+        from trip_elimination import elimination_moves
+        self.moves = {op: elimination_moves(self.groups,self.instance) if op == 'dissolve' else
+                      move_indices(self.groups,self.instance,candidate['fleet'],self.volume_buffer,op,
+                                   self.relocate_screened_route_pairs) for op in self.operators}
 
     def try_move(self, operator, move):
+        if operator == 'dissolve':
+            from trip_elimination import construct_elimination
+            current = self.incumbent
+            self.counts[operator]['attempted'] += 1
+            trips = construct_elimination(self.groups, move[0], move[1], self.instance,
+                                          current['fleet'], self.volume_buffer, self.cost_overrides,
+                                          self.elimination_work)
+            if trips is None:
+                self.elimination_work['construction_failures'] += 1
+                return None
+            return self.accept(operator, trips)
         (a, ta), i, (b, tb), j = move
         affected = {a, b}
         updated = [[] for _ in self.groups]
@@ -115,6 +128,11 @@ class CrossTripSearch:
         trips = [trip for k, old in enumerate(self.vehicle_trips)
                  for trip in (fresh[k] if k in affected else old)]
         self.counts[operator]['attempted'] += 1
+        return self.accept(operator, trips)
+
+    def accept(self, operator, trips):
+        current = self.incumbent
+        vehicles = current['fleet']
         try:
             validation = validate_solution(self.instance, trips, vehicles, self.volume_buffer, self.cost_overrides)
         except ValueError as exc:

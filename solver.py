@@ -385,7 +385,7 @@ def solve(inst,seed=0,population=40,generations=100,objective='fuel_litres',meth
           volume_buffer=None,cost_overrides=None,local_search=True,crossover_rate=0.9,
           heuristic_seed=True,evaluation_budget=None,audit=False,initial_transports=None,
           relocate=False,swap=False,cross_trip_trials_per_generation=40,
-          horizon_penalty_eur_per_minute=None):
+          horizon_penalty_eur_per_minute=None,dissolve=False):
     """Search within a budget that counts GA candidates and cross-trip trials."""
     allowed=validate_instance(inst,volume_buffer);n=len(inst['customers'])-1
     fixed=fixed_type_indices(inst)
@@ -398,11 +398,11 @@ def solve(inst,seed=0,population=40,generations=100,objective='fuel_litres',meth
     if rate is not None and (objective!='cost' or type(rate) not in (int,float) or not math.isfinite(rate) or rate<=0):
         raise ValueError('Horizon penalty requires the cost objective and a positive finite rate')
     cross_trip=None
-    if relocate or swap:
+    if relocate or swap or dissolve:
         if objective!='cost' or method!='ga' or type(cross_trip_trials_per_generation) is not int or cross_trip_trials_per_generation<1:
             raise ValueError('Cross-trip search requires cost GA and a positive trial limit')
         from cross_trip_search import CrossTripSearch
-        operators=[name for name,enabled in [('relocate',relocate),('swap',swap)] if enabled]
+        operators=[name for name,enabled in [('dissolve',dissolve),('relocate',relocate),('swap',swap)] if enabled]
         cross_trip=CrossTripSearch(inst,volume_buffer,cost_overrides,operators)
     key='distance_km' if objective=='distance' else ('total_eur' if objective=='cost' else 'fuel_litres')
     horizon=time_horizon(inst)
@@ -601,6 +601,7 @@ def solve(inst,seed=0,population=40,generations=100,objective='fuel_litres',meth
         'heuristic_seed':heuristic_seed,'local_search':local_search,'crossover_rate':crossover_rate,'generations':generations,'evaluations':evaluations,'runtime_seconds':elapsed,
         'best':best if feasible else None,'baseline_decoded':base if base is not None and rank(base)[0]==0. else None,'generated_witness':witness_validation,
         'cross_trip_counts':cross_trip.counts if cross_trip is not None else {},
+        'elimination_work':cross_trip.elimination_work if cross_trip is not None and dissolve else {},
         'relocate_rejections':cross_trip.relocate_rejections if relocate else {},
         'relocate_screened_route_pairs':cross_trip.relocate_screened_route_pairs if relocate else {},
         'local_trials':history[-1]['local_trials'],'combined_evaluations':history[-1]['combined_evaluations'],
@@ -618,6 +619,7 @@ def main():
     p.add_argument('--wage',type=float,default=None);p.add_argument('--overtime-multiplier',type=float,default=None)
     p.add_argument('--no-heuristic-seed',action='store_true',help='Initialize from random chromosomes only')
     p.add_argument('--relocate',action='store_true',help='Enable cross-trip single-customer moves')
+    p.add_argument('--dissolve',action='store_true',help='Enable atomic short-trip elimination')
     p.add_argument('--swap',action='store_true',help='Enable cross-trip customer exchanges')
     p.add_argument('--horizon-penalty',type=float,default=None,help='EUR per minute over the workday during search; default ranks feasibility first');a=p.parse_args()
     overrides={}
@@ -627,7 +629,7 @@ def main():
     inst=json.loads(a.instance.read_bytes())
     if a.stop_count_mode:inst['model']['stop_count_mode']=a.stop_count_mode
     if a.require_road and ('road_network' not in inst or 'duration_matrix_s' not in inst):raise ValueError('Road matrices and provenance are required')
-    result=solve(inst,a.seed,a.population,a.generations,a.objective,a.method,volume_buffer=a.volume_buffer,cost_overrides=overrides,heuristic_seed=not a.no_heuristic_seed,relocate=a.relocate,swap=a.swap,horizon_penalty_eur_per_minute=a.horizon_penalty)
+    result=solve(inst,a.seed,a.population,a.generations,a.objective,a.method,volume_buffer=a.volume_buffer,cost_overrides=overrides,heuristic_seed=not a.no_heuristic_seed,relocate=a.relocate,swap=a.swap,horizon_penalty_eur_per_minute=a.horizon_penalty,dissolve=a.dissolve)
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(result,indent=2,allow_nan=False))
     print(json.dumps({k:result[k] for k in ['instance','method','objective','runtime_seconds','evaluations']},indent=2))
     print(json.dumps({k:v for k,v in result['validation'].items() if k!='trip_details'},indent=2))

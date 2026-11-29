@@ -4,6 +4,20 @@ Review date: 2026-11-29. The older sections below describe earlier experiments;
 their unlimited-horizon and pending-integration statements are historical.
 The current code enforces a 960-minute workday and includes cross-trip search.
 
+**Refinement update:** added optional atomic short-trip elimination, completed
+75 selected-case/seed/method runs plus five local-only controls, revalidated
+all final schedules, and passed 59 regression tests. Full-parent hybrid mean
+score is EUR 83,695.80 versus GA EUR 251,860.50, with residual EUR 82,000
+penalty. The new method is not uniformly better: GA remains better on the
+199-address case. Local-only also slightly beats hybrid on the larger
+selected cases, limiting genetic-learning claims.
+[Current evidence and attribution](WORKDAY_16H_BENCHMARK.md#refinement-v1-completed-multi-seed-ablations).
+There is now same-model random-search and operator-ablation evidence and
+three-seed evidence on five selected cases, including all 250 addresses.
+The entire 100-instance suite has not been repeated across seeds with the
+new configuration. GA–PSO alignment, human review and presentation rehearsal
+remain outstanding. No grade is certified by these results.
+
 ## Repository index
 
 These four project repositories were accessible through GitHub on the review

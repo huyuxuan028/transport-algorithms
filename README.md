@@ -1,5 +1,34 @@
 # Current delivery: 100-case, 16-hour benchmark
 
+## Refinement: atomic trip elimination and repeated-search baselines
+
+The optional `dissolve` operator reconstructs a short trip as an atomic move,
+accepting only a complete, validated improvement. Default GA behavior stays
+unchanged. The new multi-seed study compares random search, GA, relocate,
+dissolve, and both operators, on four subset sizes and the full 250-address
+parent. Every arm uses the same supplied feasible start within a case.
+
+```powershell
+python run_workday_refinement.py --output results/workday_16h_refinement_v1 --jobs 8
+python run_workday_local_control.py --results results/workday_16h_refinement_v1
+python analyze_workday_refinement.py --results results/workday_16h_refinement_v1
+python plot_workday_refinement.py --results results/workday_16h_refinement_v1
+python build_workday_presentation.py --refinement results/workday_16h_refinement_v1
+```
+
+Use a fresh output directory, or `--resume` with the same settings and source
+files. Defaults plan 75 runs (5 cases × 3 search seeds × 5 configurations).
+Construction trials examine multiple insertions; their work is reported
+separately. This is not an equal-wall-time or GA–PSO comparison. Read the
+generated report before choosing a configuration.
+
+The local-only control runs both neighborhoods without genetic offspring,
+using the same supplied plan and operation ceiling. It is deterministic,
+and can stop early when its enumerated neighborhood is exhausted. Compare
+it against every hybrid seed to assess whether evolution actually helps.
+
+## Completed 100-case paired study
+
 The current workday study uses 100 frozen Budapest road instances (150–249
 addresses), a fixed five-vehicle fleet and a hard 960-minute return limit.
 Start with [requirements and repository index](REQUIREMENTS_AND_READINESS.md),

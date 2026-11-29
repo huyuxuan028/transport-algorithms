@@ -23,7 +23,53 @@ These notes explain the implementation and distinguish source review from reprod
 This is a simplified educational GA with local search, not a reproduction of HGS or a novel published algorithm. The papers below were reviewed after the initial implementation to audit and improve the design. Do not claim the initial code was derived from them. Each teammate must read the papers and trace the code before presenting these decisions as understood.
 
 ## Problem and constraints
-Fixed heterogeneous fleet, five physical vehicles (2 Caddy, 2 Sprinter, 1 MAN); multiple sequential depot-return trips; indivisible delivery orders; each customer served exactly once. Weight and buffered volume are hard constraints. Vehicle allocation must fit each individual order. Drivers accumulate work across trips. Fuel, maintenance per 1,000 km, and regular/overtime wages form the cost. Eight hours is the regular-pay threshold, not a hard work limit. The current model permits arbitrarily long days: realistic rest periods and multi-day scheduling remain absent. Minimum 10 / maximum 50 stops default to soft audits; stop_count_mode=hard enforces them in both Split and validation. No geometric packing, time windows, or load-dependent fuel. Truck-specific access constraints are not modeled by the common simplified motorcar graph.
+Fixed heterogeneous fleet, five physical vehicles (2 Caddy, 2 Sprinter, 1 MAN); multiple sequential depot-return trips; indivisible delivery orders; each customer served exactly once. Weight and buffered volume are hard constraints. Vehicle allocation must fit each individual order. Drivers accumulate work across trips. Fuel, maintenance per 1,000 km, and regular/overtime wages form the cost. Eight hours is the regular-pay threshold. The current workday suite additionally enforces a hard 960-minute final return. Realistic rest periods and multi-day scheduling remain absent. Minimum 10 is soft at EUR 2,000 per missing stop and maximum 50 is hard; stop_count_mode=hard additionally enforces the minimum in both Split and validation. No geometric packing, time windows, or load-dependent fuel. Truck-specific access constraints are not modeled by the common simplified motorcar graph.
+
+## Atomic trip elimination: new iteration
+
+The single-customer neighborhood can face a penalty barrier. For example,
+moving one customer from a two-stop trip to a ten-stop trip raises the source
+shortfall from eight to nine. Eliminating the entire two-stop trip in one
+accepted change removes its shortfall altogether. This is a mechanism claim
+covered by a controlled regression test, not a universal improvement claim.
+
+`trip_elimination.py` removes one short trip and attempts to insert all its
+customers into existing trips. Four deterministic orderings (volume, weight,
+service, reversed route) expose different combinations. It screens capacity,
+usable volume, maximum stops and vehicle-day time. Insertion positions are
+ranked by a penalty/time/distance surrogate; only a full reconstruction with
+a strictly lower exact shared score passes final acceptance. This is greedy
+construction, not exhaustive repair or exact wage-aware insertion. Failed
+constructions preserve the incumbent. `insertion_positions` records work
+inside a construction separately from trial counts.
+
+The relationship to literature was checked after implementing this mechanism:
+[Shaw (1998)](https://neo.lcc.uma.es/radi-aeb/WebVRP/data/articles/CP4VRPshaw98.pdf)
+describes removing a set of visits and reinserting them with constraint-based
+search. Our deterministic greedy repair omits his tree search and dynamic
+removal strategy. [Ropke and Pisinger (2006)](https://doi.org/10.1287/trsc.1050.0135)
+describe adaptive selection among competing subheuristics; this project uses
+fixed alternation, with no learned operator weights. Neither method is
+reproduced here. Shaw's abstract and introduction and the publisher abstract
+of Ropke/Pisinger were reviewed; no full-paper reading by the team is claimed.
+
+`run_workday_refinement.py` compares random search, GA, GA + relocate,
+GA + dissolve, and GA + both. Each method shares the case, supplied plan,
+population, generation limit and combined-count cap within each seed.
+The selected four subsets and full parent at three seeds are exploratory;
+case 099 seed 0 was used during development. Operator trials differ in work,
+and timings under parallel load are descriptive. Multi-seed outcome tables
+must be inspected before claiming better stability. This comparison does
+not establish GA–PSO superiority or a held-out result.
+
+An additional `run_workday_local_control.py` run disables genetic offspring
+entirely, retaining the same supplied schedule and both neighborhoods under
+the same count ceiling. It stops early on enumerator exhaustion. This
+deterministic control is evaluated once per case; repeating its value against
+several hybrid seeds does not create independent observations. It tests the
+claim of evolutionary benefit more directly than random search without the
+cross-trip operators. Report equality and local-only wins as limitations on
+genetic-learning claims. Per-trial work and stopping conditions still differ.
 
 ## Representation and decoding
 A chromosome is (permutation, assignment indexed by customer ID, vehicle types). On the fixed benchmark, vehicle types are constant and not searched. Example permutation [3,1,4,2], assignment [1,1,0,0] gives vehicle 0 sequence [3,4] and vehicle 1 sequence [1,2]. Indices are zero-based. Repair changes incompatible assignments to eligible physical vehicle slots.
