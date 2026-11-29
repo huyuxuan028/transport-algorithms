@@ -1,4 +1,18 @@
-# Current delivery: 100-case, 16-hour benchmark
+# Shared PSO comparison: identify the exact test100 input
+
+The newly supplied PSO `comparison/test100/plans` link identifies the OSM
+road set **day_5001..day_5100**, not straight-line test_3001..3100 or our
+older road subsets. Start with [shared input provenance and manifest](SHARED_PSO_TEST100.md).
+The distance identity of that linked comparison is established; shared
+stop/reserve rules and budgets still need agreement. The road studies
+below retain their original scope and do not establish GA–PSO superiority.
+The explicit-source,
+three-seed/600-generation ranking comparison is documented in
+[BENCHMARK_COMPARISON_PROTOCOL.md](BENCHMARK_COMPARISON_PROTOCOL.md).
+It supports both Dorina's straight-line PR12 imports and the verified PSO
+OSM-day manifest, as well as explicit extension inputs.
+
+# Road extension: 100-case, 16-hour benchmark
 
 ## Refinement: atomic trip elimination and repeated-search baselines
 

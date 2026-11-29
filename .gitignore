@@ -6,3 +6,4 @@ cache/
 generated/
 road_cache/
 data/shared_pso_250_road.json
+results/
