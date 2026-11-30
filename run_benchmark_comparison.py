@@ -221,10 +221,11 @@ def main():
         python=platform.python_version(),
         inputs={name:{k:v for k,v in item.items() if k!='instance'} for name,item in cases.items()},
         source_files={file:digest(Path(file).read_bytes()) for file in
-                      ('solver.py','cross_trip_search.py','trip_elimination.py','run_benchmark_comparison.py',
+                      ('solver.py','giant_tour.py','import_pso_dataset.py','cross_trip_search.py',
+                       'trip_elimination.py','run_benchmark_comparison.py',
                        'run_workday_shared_baseline.py','run_workday_shared_pilot.py','build_workday_suite.py')},
         day_rule_note='Only time_horizon_minutes is enforced; source last-delivery metadata is not a modeled customer cutoff. Confirm common rules before claiming GA-PSO parity.',
-        stopping_note='Same population and generations, no evaluation cap. Nominal 20,012 at P32/G666 approximates PSO 20,000. Actual initialization/fallback evaluations are reported; equal runtime is not claimed.')
+        stopping_note='Same population and generations required. Giant-tour runs cap at 20,013 evaluations. P32/G666 uses 20,012 plus at most one initialization repair. Actual evaluations and runtime are reported.')
     output = args.output
     if args.resume:
         if json.loads((output/'run_config.json').read_bytes())!=config:
