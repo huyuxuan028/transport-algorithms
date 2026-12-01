@@ -49,7 +49,7 @@ flowchart LR
     D1[Cost evaluator with overtime, PR 2]
     D2[Minimum-stop penalty, PR 8]
     D3[PSO 100-instance import, PR 12]
-    D4[Audit of PSO plans and by-day table, PR 14 open]
+    D4[Audit of PSO plans, PR 14]
   end
   subgraph SU[Subhan Hagverdiyev]
     S1[Figures, PR 1]
@@ -69,7 +69,7 @@ flowchart LR
 ### 3.2 Collaboration that changed the work
 
 - **With the PSO team.** We dropped our own dataset and adopted their instances, fleet and cost table. Both teams run the same 100 days and seeds 1 to 5. We aligned our short-trip penalty to their EUR 500.
-- **Evaluator check (Dorina, [PR 14](https://github.com/huyuxuan028/transport-algorithms/pull/14)).** Our evaluator reprices all 619 PSO plans published at that time with a maximum difference of EUR 0.00. So the two teams' costs are comparable. Only 429 of those 619 plans (69.3%) pass our hard rules. The others exceed the 90% volume line or the 50-stop cap, which PSO prices softly.
+- **Evaluator check (Dorina, [PR 14](https://github.com/huyuxuan028/transport-algorithms/pull/14), [PSO_TEST100_AUDIT.md](docs/benchmark/PSO_TEST100_AUDIT.md)).** Our evaluator reprices all 619 PSO plans published at that time with a maximum difference of EUR 0.00. So the two teams' costs are comparable. Only 429 of those 619 plans (69.3%) pass our hard rules. All 190 remaining plans exceed the 90% volume line, which PSO prices softly.
 
 ## 4. Starting point and its weaknesses
 
