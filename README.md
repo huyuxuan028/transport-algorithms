@@ -1,8 +1,30 @@
+# Transport algorithms
+
+Genetic-algorithm vehicle-routing solver for Budapest delivery days, with
+benchmarks against the PSO team's solver.
+
+**Team report (results and conclusions): [TEAM_REPORT.md](TEAM_REPORT.md)**
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `solver.py`, `giant_tour.py`, `cross_trip_search.py`, `trip_elimination.py` | Solver and search operators |
+| `road_network.py`, `budapest_osm.py` | Road distances and OSM graph |
+| `import_pso_dataset.py`, `import_pso_osm_days.py`, `cross_evaluate_pso.py` | PSO dataset import and cross-evaluation |
+| `scripts/` | Experiment runners, analysis, plots and maps |
+| `tests/` | Unit tests |
+| `docs/design/`, `docs/benchmark/`, `docs/workday-16h/` | Design notes, benchmark protocols, 16-hour workday studies |
+| `data/`, `results/`, `figures/` | Inputs, recorded runs, charts |
+
+Run everything from the repository root: scripts as
+`python -m scripts.<name>`, tests with `python -m unittest discover -s tests`.
+
 # Shared PSO comparison: identify the exact test100 input
 
 The newly supplied PSO `comparison/test100/plans` link identifies the OSM
 road set **day_5001..day_5100**, not straight-line test_3001..3100 or our
-older road subsets. Start with [shared input provenance and manifest](SHARED_PSO_TEST100.md).
+older road subsets. Start with [shared input provenance and manifest](docs/benchmark/SHARED_PSO_TEST100.md).
 The distance identity of that linked comparison is established; shared
 source manifest has been confirmed identical to Usama's for all 100 days.
 The requested GA run uses EUR 500 shortfall, hard 90% usable volume and a
@@ -10,7 +32,7 @@ hard 50-stop maximum; remaining differences from PSO are documented. The road st
 below retain their original scope and do not establish GA–PSO superiority.
 The explicit-source,
 five-seed/666-generation ranking comparison is documented in
-[BENCHMARK_COMPARISON_PROTOCOL.md](BENCHMARK_COMPARISON_PROTOCOL.md).
+[BENCHMARK_COMPARISON_PROTOCOL.md](docs/benchmark/BENCHMARK_COMPARISON_PROTOCOL.md).
 It supports both Dorina's straight-line PR12 imports and the verified PSO
 OSM-day manifest, as well as explicit extension inputs.
 
@@ -25,11 +47,11 @@ dissolve, and both operators, on four subset sizes and the full 250-address
 parent. Every arm uses the same supplied feasible start within a case.
 
 ```powershell
-python run_workday_refinement.py --output results/workday_16h_refinement_v1 --jobs 8
-python run_workday_local_control.py --results results/workday_16h_refinement_v1
-python analyze_workday_refinement.py --results results/workday_16h_refinement_v1
-python plot_workday_refinement.py --results results/workday_16h_refinement_v1
-python build_workday_presentation.py --refinement results/workday_16h_refinement_v1
+python -m scripts.run_workday_refinement --output results/workday_16h_refinement_v1 --jobs 8
+python -m scripts.run_workday_local_control --results results/workday_16h_refinement_v1
+python -m scripts.analyze_workday_refinement --results results/workday_16h_refinement_v1
+python -m scripts.plot_workday_refinement --results results/workday_16h_refinement_v1
+python -m scripts.build_workday_presentation --refinement results/workday_16h_refinement_v1
 ```
 
 Use a fresh output directory, or `--resume` with the same settings and source
@@ -47,30 +69,30 @@ it against every hybrid seed to assess whether evolution actually helps.
 
 The current workday study uses 100 frozen Budapest road instances (150–249
 addresses), a fixed five-vehicle fleet and a hard 960-minute return limit.
-Start with [requirements and repository index](REQUIREMENTS_AND_READINESS.md),
-[benchmark protocol](WORKDAY_16H_BENCHMARK.md), and
-[presentation](PRESENTATION.md). Earlier unlimited-horizon experiments below
+Start with [requirements and repository index](docs/design/REQUIREMENTS_AND_READINESS.md),
+[benchmark protocol](docs/workday-16h/WORKDAY_16H_BENCHMARK.md), and
+[presentation](docs/design/PRESENTATION.md). Earlier unlimited-horizon experiments below
 are historical and use a different problem definition.
 
 Full paired results and their independent audit are generated with:
 
 ```powershell
-python run_workday_large_seed0.py --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_full_paired_seed0 --previous results/workday_16h_large_seed0 --cases (0..99) --jobs 8
-python analyze_workday_paired.py --instances generated/shared_workday_16h_pilot_local --results results/workday_16h_full_paired_seed0 --figures
+python -m scripts.run_workday_large_seed0 --instances generated/shared_workday_16h_pilot_local --output results/workday_16h_full_paired_seed0 --previous results/workday_16h_large_seed0 --cases (0..99) --jobs 8
+python -m scripts.analyze_workday_paired --instances generated/shared_workday_16h_pilot_local --results results/workday_16h_full_paired_seed0 --figures
 ```
 
 Use a fresh output directory for a new run; add `--resume` to resume one.
 The audit fails if a checkpoint is missing or its schedule, costs, input
 hashes or incumbent history do not agree. Matplotlib is optional for solving
 and required for `--figures`. Generated instances require the frozen road
-attachment; see [WORKDAY_16H.md](WORKDAY_16H.md).
+attachment; see [WORKDAY_16H.md](docs/workday-16h/WORKDAY_16H.md).
 
 # Shared road benchmark update (earlier stage)
 
 The active collaboration target is the PSO-team input `data/shared_pso_250.json`,
 with 250 Budapest customers and the fixed 2 Caddy / 2 Sprinter / 1 MAN fleet.
 Generate directed road distances/times as `data/shared_pso_250_road.json`.
-See [SHARED_ROAD_WORKFLOW.md](SHARED_ROAD_WORKFLOW.md) for source dependencies,
+See [SHARED_ROAD_WORKFLOW.md](docs/benchmark/SHARED_ROAD_WORKFLOW.md) for source dependencies,
 commands, tests, map generation and explicit limitations. Generated data are
 shared separately from this code PR and ignored by git.
 
@@ -90,8 +112,8 @@ and standard library only for solving, validation and repeated experiments.
 ```powershell
 python solver.py
 python solver.py --objective distance --output results/distance_solution.json
-python -m unittest -v test_solver
-python run_experiments.py
+python -m unittest discover -s tests -v
+python -m scripts.run_experiments
 ```
 
 `data/example.json` is a frozen copy of the generator's development case. Keep
@@ -108,12 +130,12 @@ Optional figures and benchmark table:
 
 ```powershell
 python -m pip install matplotlib
-python plot_results.py
-python plot_results.py --results results/solution.json --pilot results/pilot.json --instance data/benchmark_250.json --out figures --shift-hours 8
-python -m unittest -v test_plot_results
+python -m scripts.plot_results
+python -m scripts.plot_results --results results/solution.json --pilot results/pilot.json --instance data/benchmark_250.json --out figures --shift-hours 8
+python -m unittest discover -s tests -v
 ```
 
-`plot_results.py` writes to `figures/`: `dataset.png` (customer map and order
+`scripts/plot_results.py` writes to `figures/`: `dataset.png` (customer map and order
 weight/volume/service-time histograms), `routes.png` (generated witness plan
 next to the GA plan, one colour per physical vehicle), `gantt.png` (trips per
 vehicle on a time axis with the shift line, so overtime is visible),
@@ -126,9 +148,9 @@ present; the optional `cost` block of a solution is shown when present.
 To run the shared schema-v3 development case and regenerate comparable figures:
 
 ```powershell
-python -m unittest -v test_solver test_plot_results
-python run_experiments.py --instance data/development.json --pilot-output results/pilot_v3.json --solution-output results/solution_v3.json --best-objective cost
-python plot_results.py --instance data/development.json --pilot results/pilot_v3.json --results results/solution_v3.json --out figures/schema_v3
+python -m unittest discover -s tests -v
+python -m scripts.run_experiments --instance data/development.json --pilot-output results/pilot_v3.json --solution-output results/solution_v3.json --best-objective cost
+python -m scripts.plot_results --instance data/development.json --pilot results/pilot_v3.json --results results/solution_v3.json --out figures/schema_v3
 ```
 
 The generated `results/pilot_v3.json` records three seeds, 32 individuals and
@@ -138,7 +160,7 @@ For a fixed-fleet 250-customer demonstration, use:
 
 ```powershell
 python solver.py --instance data/benchmark_250.json --objective cost --population 32 --generations 80 --output results/benchmark_250_cost.json
-python plot_results.py --instance data/benchmark_250.json --results results/benchmark_250_cost.json --pilot results/no_pilot_for_250.json --out figures/benchmark_250
+python -m scripts.plot_results --instance data/benchmark_250.json --results results/benchmark_250_cost.json --pilot results/no_pilot_for_250.json --out figures/benchmark_250
 ```
 
 The latter produces dataset, route, Gantt and utilisation figures, but no

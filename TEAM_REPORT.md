@@ -29,7 +29,7 @@ Each day 250 customers in Budapest receive furniture from one depot. The fleet i
 - **Cost:** fuel (EUR 1.60/l) + maintenance per km + wages. The first 8 hours of each vehicle are paid at the regular wage and later hours at double wage. Each customer missing below 10 on a trip costs EUR 500.
 - **Hard rules in our evaluator:** every order delivered once, payload, at most 90% of the cargo volume, at most 50 stops per trip, every vehicle back within 960 minutes.
 - **PSO's rules differ in two points:** the 90% volume line and the 50-stop cap are soft there (EUR 100 per m³ and per stop). Ours is the stricter set, so our plans carry no volume or stop penalty under PSO's rules either (by rule comparison; we did not run PSO's evaluator on our plans). PSO's plans are not always valid under ours (section 3.2).
-- **Data:** PSO's OSM road days `day_5001` to `day_5100`, with directed distance and duration matrices. We rebuilt them with PSO's unchanged generator and both teams confirmed identical file hashes for all 100 days ([SHARED_PSO_TEST100.md](SHARED_PSO_TEST100.md)).
+- **Data:** PSO's OSM road days `day_5001` to `day_5100`, with directed distance and duration matrices. We rebuilt them with PSO's unchanged generator and both teams confirmed identical file hashes for all 100 days ([SHARED_PSO_TEST100.md](docs/benchmark/SHARED_PSO_TEST100.md)).
 - **Budget:** population 32 and 666 generations give 32 + 666 × 30 = 20,012 evaluations. One evaluation is one full decode of a customer order into a priced plan, for both teams.
 - **PSO numbers** come from their published run table on branch `final-test-100`, commit `5abaf86`, tuned trips variant, 5 seeds per day.
 
@@ -113,7 +113,7 @@ flowchart TD
   F --> P
 ```
 
-Code: [giant_tour.py](giant_tour.py) (504 lines), called from [solver.py](solver.py) for the shared road days, tested in [test_giant_tour.py](test_giant_tour.py).
+Code: [giant_tour.py](giant_tour.py) (504 lines), called from [solver.py](solver.py) for the shared road days, tested in [test_giant_tour.py](tests/test_giant_tour.py).
 
 ### 5.2 How each part answers a weakness
 
@@ -218,15 +218,15 @@ Measured on the 8 development days; not part of the benchmark claim.
 ## 10. Reproduce
 
 ```bash
-python3 -m unittest test_giant_tour test_benchmark_comparison
-python3 run_benchmark_comparison.py --manifest generated/shared_pso_osm_test100_p500/manifest.json --output generated/run_giant_tour --jobs 8
+python3 -m unittest discover -s tests
+python3 -m scripts.run_benchmark_comparison --manifest generated/shared_pso_osm_test100_p500/manifest.json --output generated/run_giant_tour --jobs 8
 ```
 
-The inputs are built from the PSO repository as described in [SHARED_PSO_TEST100.md](SHARED_PSO_TEST100.md). The full run takes about 4 hours on 8 cores. Result tables: `results/giant_tour_test100/` (per-run summary, by-day comparison with PSO, convergence table).
+The inputs are built from the PSO repository as described in [SHARED_PSO_TEST100.md](docs/benchmark/SHARED_PSO_TEST100.md). The full run takes about 4 hours on 8 cores. Result tables: `results/giant_tour_test100/` (per-run summary, by-day comparison with PSO, convergence table).
 
 ## References
 
-Full list with notes: [REFERENCES.md](REFERENCES.md).
+Full list with notes: [REFERENCES.md](docs/design/REFERENCES.md).
 
 - **[R13]** Prins, C. (2004). A simple and effective evolutionary algorithm for the vehicle routing problem. *Computers & Operations Research* 31(12). https://doi.org/10.1016/S0305-0548(03)00158-8
 - **[R14]** Vidal, T., Crainic, T. G., Gendreau, M., Prins, C. (2014). A unified solution framework for multi-attribute vehicle routing problems. *EJOR* 234(3). https://doi.org/10.1016/j.ejor.2013.09.045
