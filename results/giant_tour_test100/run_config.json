@@ -1,0 +1,1432 @@
+{
+  "generations": 666,
+  "population": 32,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "arms": {
+    "feasibility_first": null,
+    "horizon_penalty_5": 5.0
+  },
+  "nominal_evaluations_per_run": 20012,
+  "python": "3.14.7",
+  "inputs": {
+    "day_5001": {
+      "source_sha256": "58789dcd4a0fbb58a4ea895ab15014e75864c3ede537b02955e78a2778d815e6",
+      "metric": "road",
+      "effective_sha256": "6fb8e3879fa772addeec168b37c028bb5bf0faa544797b18862eb26dee2497c5",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5002": {
+      "source_sha256": "2802441dc47703019d87cc79912918b37380a7111f9c560c6eb662d7b8008cc6",
+      "metric": "road",
+      "effective_sha256": "8501f3418c5679798becc732c7e73d140467f184f91ce92f4e24ba71694f9fce",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5003": {
+      "source_sha256": "e4e4f199bf95a097969c7424dfc5e83479b501890e33bba14ba9d36b8a15af33",
+      "metric": "road",
+      "effective_sha256": "9ef5e51b6ed0048a44ab9f5681310d569995b3df85f3b8f37d48b8f9bd459171",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5004": {
+      "source_sha256": "281dacf2afa1587cb167062ed9b721139a5ae16ec79fed863038c6dc42716964",
+      "metric": "road",
+      "effective_sha256": "ce06c188d89fe3d7ae99b6cea6a7bbf94f89ec3c585ebdc2635069c018a013c6",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5005": {
+      "source_sha256": "160991a442408a7e051f9c1ae926c9b66b630a60cc2cc6557c0098bbd06f7ec2",
+      "metric": "road",
+      "effective_sha256": "33ac5250332cfa71cd959226fc8f75d006e9733fcc293ac93beabc98a12c0c6c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5006": {
+      "source_sha256": "94dba167e13dabd6f1644ae64d2bb642bd1e4087b6b7f5fae8d987f16a03c7ce",
+      "metric": "road",
+      "effective_sha256": "57b813ec08c3906a2c8aff8454aa9a0113b92678520a644d009aab416bf7e4d8",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5007": {
+      "source_sha256": "842394858c043cc34d7312c78523a65c80814485fb2b40bd72fb753a5940daae",
+      "metric": "road",
+      "effective_sha256": "1666acf229f0b206fce11ca1609011b941483d1e3629f59c753d3f8134de6ff7",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5008": {
+      "source_sha256": "f84a6498fd83b98c0b615c19a7e424af5cb824337f2d8e0a736a11f2d0e54020",
+      "metric": "road",
+      "effective_sha256": "97a2e5507bd6ed8c08da2473bf8fa3456459c6094b2fa9aaa6e975631b322b9c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5009": {
+      "source_sha256": "780d58bdb0a2ac068bd9f13497df22b0441b84f32e8c0709b5edd7768f282c56",
+      "metric": "road",
+      "effective_sha256": "da02040c407ae63d392982ab0ce35f9e6603485f6f96b0372b0db8d2d89f6901",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5010": {
+      "source_sha256": "0d0b9f11d432c69dc6c4ea15dac18cae7f8b1ffd226ac38b475e25608355259c",
+      "metric": "road",
+      "effective_sha256": "184ae5ccb46bf42d0634f91af83237bfd21308116150c6cba2f62b3f19e494a2",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5011": {
+      "source_sha256": "410c5c8ecdbd38556200529fe160054b4b2cbcaf34e84dda017c66f7a8a29da5",
+      "metric": "road",
+      "effective_sha256": "8ee0cd5b9cbdb8a6f4864d843878db222cee98b518840ee4a3c1f1a0bcaf5d3d",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5012": {
+      "source_sha256": "3bb9a63392e81298c4fb9f52d3717ad5adf7acb46fd03419c76fd39cd75f0500",
+      "metric": "road",
+      "effective_sha256": "a6623ed10cae9aa7801f83ca210bcb42e5f92eb0c80b58e27c167832aa875265",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5013": {
+      "source_sha256": "173312e1150de1ce5da46d3ed348ca38cdc908d419f2021a8b8d7b0232bcb199",
+      "metric": "road",
+      "effective_sha256": "aa3442b9347bb2b8a3b7c612aae641f5a4fe9b8196a968b2988f70f57b76d529",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5014": {
+      "source_sha256": "9d9ca8ac16a03d818a68acb2097c855618a2835081b6293f4bdca214dae0e9f9",
+      "metric": "road",
+      "effective_sha256": "af0bdb0955f842636d82ba101a2c1b45383dda03ebec2da7982f6fe5243b1b80",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5015": {
+      "source_sha256": "9a4cb3730be59926ed025afbb72b770b4fa9308b00fd86642344e96201a6e2bc",
+      "metric": "road",
+      "effective_sha256": "b71706b24024939c010d1b40f175f7f4405a9416e13ac643683122fd2e2e65b1",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5016": {
+      "source_sha256": "4cd6c17b6c50724fb768f6f1fa853f1f0e9b31a036806703c185a5029499ed6a",
+      "metric": "road",
+      "effective_sha256": "587f68114928ae5a789ef466ecda1b581131ed05db60b31eda231c486583e91c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5017": {
+      "source_sha256": "99e5b26a0c9337a2d018f75a36fec32eae67e739fc892bf48a4b7f36b71254f3",
+      "metric": "road",
+      "effective_sha256": "3ed33fa1bbfdad629852c50e9de48d95dc094d692026b29166f78612fde6073a",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5018": {
+      "source_sha256": "cc26eec51eaa6667e9f786f6eb14e92695ee2743b536196804db35250c71ac25",
+      "metric": "road",
+      "effective_sha256": "ffa8a9c8f15486758816ddc2495e3f3cda65bbb1868646dc197b30d6f3efe662",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5019": {
+      "source_sha256": "e96ded6eba84204d7c3f014a18e8f7fbd296813b72c873e1f175c38a8151ebfd",
+      "metric": "road",
+      "effective_sha256": "4c0d1259208d51993802adb67bff877bb27a658edbc3dd531b8fa9f76f869643",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5020": {
+      "source_sha256": "4dccd99ef75d7ab27fcbca13a8de8d89f5bede716e1e9b5350c94177e3ac3ed4",
+      "metric": "road",
+      "effective_sha256": "1ac0a84610d9123c26af1a0f6a1d777c339aa5f70252a2886550ae27281df010",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5021": {
+      "source_sha256": "67f953e08ff7b86055f937ffe4715e4c318bf8fc60ad30d30c3485088e3c8b9d",
+      "metric": "road",
+      "effective_sha256": "beef20413f18f8f354aaed81f3b3f73c5b2553faed8a200ef6f7a0b38c686b4e",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5022": {
+      "source_sha256": "e3f14697e47568fc72e17372ad18682bed336b71fe762cc76c1294c28de503bb",
+      "metric": "road",
+      "effective_sha256": "ce1f13523bf7fa53236bceaaf2895ec6355e4019877b63707468826e8eace901",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5023": {
+      "source_sha256": "d0d3d47486ee32b6292e08a7983e09f0218bd2b12bcd50058683ecf5ac176310",
+      "metric": "road",
+      "effective_sha256": "d12aa8fe4d4f7477f6291e2825265a2d6cc7db3fe93e14f101ac7b0dab92b377",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5024": {
+      "source_sha256": "9006846bf3bd6e873457efd9229b141d90e697a06da7e28a9b5255b7820a928b",
+      "metric": "road",
+      "effective_sha256": "830146eb44a486e548ffd2b590f7f9e51b580dfd3c5a0e92d5b278891a883759",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5025": {
+      "source_sha256": "5be23d3418f77f823022918e70984385ed8161e925f3828c5d7ca6486c80921d",
+      "metric": "road",
+      "effective_sha256": "0384cea1a5be8cece9caab4141cc37708e89591f61491c3994ae1a4a8b71cea8",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5026": {
+      "source_sha256": "e3faeb79a22bed28a4e8eeb536fb2c557d522f2f063060b13006400e6ba72498",
+      "metric": "road",
+      "effective_sha256": "1031a4b757e40039002fa3e4a205e7bb2167e9b131f1fec8832d162681b3d33f",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5027": {
+      "source_sha256": "5ff36728f056c8cd09826166da9f15c0bd172888e1bdda2b5d5ded6d417b213c",
+      "metric": "road",
+      "effective_sha256": "ad2ddc3a56b79d9bfda4703d7cd2e73196cbe387f036e3de9c328a9fd906f0a4",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5028": {
+      "source_sha256": "30d0f28930ef9fce468e26dc3517568d035ff0b7a91707d53a441a8f43f21526",
+      "metric": "road",
+      "effective_sha256": "283605092f51509284d5a1ab536d072e8aac761e64b606807d8fa05dd601e506",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5029": {
+      "source_sha256": "4793ced353a9bcf262005efce5eeedff13518750fddd68bc4b29160544071b96",
+      "metric": "road",
+      "effective_sha256": "c44e17ff157cae9f3c2b3b183c4cfbb0d7353faa26031d874e649465bc6c32f7",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5030": {
+      "source_sha256": "9aa5341256ff92f4c3917e6fb4e969edf82a8aacc5792a5f3bc5bb46d1f3ae02",
+      "metric": "road",
+      "effective_sha256": "5db2b0d7368e99b2413a1e2535807d0db9986bb957409375cebb276087ad8fe5",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5031": {
+      "source_sha256": "ba028792fa79fdeade433be3456e83c67eb4fa3f991b80a4b653bb4668e8ab52",
+      "metric": "road",
+      "effective_sha256": "fe03a166f14ac3b17048c4066e5aa0c2b0402042338f31a9024bc5e04c145cfc",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5032": {
+      "source_sha256": "5d9c6b4e47bd3480ac0c2d335bf224e25dd00d00f7e17cdf737319c1d0707cfb",
+      "metric": "road",
+      "effective_sha256": "991f363facd6cbcbb59837ff6dec7a76f107ac1c7bec3aaf2840020039792cb3",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5033": {
+      "source_sha256": "59930409713e73d00c7f4b44a821e8eb64a29ecb33d6b57d47dd56efe259be5c",
+      "metric": "road",
+      "effective_sha256": "502cda0942ed06458dc6a65269ab0a3e7d7707b6d364da3c8aae6c6ba7d3b9ea",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5034": {
+      "source_sha256": "3be1a6cb0fc3d435b64ef0f7fb33261c21fbef302741a8deec2cf14e80b6f979",
+      "metric": "road",
+      "effective_sha256": "03e70e9d4203ea245392a3f6a58416d0e0d3efad396445cedd1288dc7b52cfff",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5035": {
+      "source_sha256": "c6506463bd08c79e1c78158cddccf6eaedf4da834e448a6d6128907bc7c1824d",
+      "metric": "road",
+      "effective_sha256": "5b0f11a5bfde1003f67edd54ff0c3394ddc73dd4b2804c838964d80977a1319c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5036": {
+      "source_sha256": "4ba063550a46d71d77aee4108c93c0796e28ecafe3cbad52ddf1405e9b085f3f",
+      "metric": "road",
+      "effective_sha256": "696217d110c1fad55054a396fa1d31e169ff557b325555f2948facc7fe776949",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5037": {
+      "source_sha256": "c5e4bd78f7e85b7ed7e84d0a6a8d481dfd1fbd382f4ef0e2a887df5c1ac9ac2e",
+      "metric": "road",
+      "effective_sha256": "396ed5fbbd3acd3f4237504c0e24d115e059f7039372c12919d7c58cb7d1f140",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5038": {
+      "source_sha256": "1d983fb51565a14041f4e52335e36d11bcd802d394a0ecff11e4d0c43810999e",
+      "metric": "road",
+      "effective_sha256": "3a3768f047b73ea18d1f14a41417c717526cab3076a39318b8bbeee68fa941ac",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5039": {
+      "source_sha256": "bd912124d1f8caed59f3297c3f07002a1b1d5bef19dc11996e1a9676f38a9478",
+      "metric": "road",
+      "effective_sha256": "1396b684cbf99247326023072b70f8cb50a4886767448f8f3516c235b69cd0de",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5040": {
+      "source_sha256": "256b256328c26d4b9699f3af70a01779371bf133eb0bb86119612a3114cdbfe5",
+      "metric": "road",
+      "effective_sha256": "2cc62b636c9fdfc0a1100ab667c8eb04c14447fd2c0b86b4a48728cc85f84e04",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5041": {
+      "source_sha256": "704451b3f411589451add2521f9ff0c5e761f62c320d54a1c2bc910b8d5e9cc2",
+      "metric": "road",
+      "effective_sha256": "641836abe66ac0ba78d3421541d60921b42f92b878bd1edcb3c940d57eb88cb2",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5042": {
+      "source_sha256": "c21d6c83214027a946f12612ee504f51938a92c7e137bc45b29813da4d0886a9",
+      "metric": "road",
+      "effective_sha256": "9b76cfffaa0a7f41d2394da376f7535b701d980d928989713d183100264f0ad7",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5043": {
+      "source_sha256": "034fca01f3ae0c5f723f638d58a81e434390b00d30b32b7212a79a4979bdd4ea",
+      "metric": "road",
+      "effective_sha256": "523a20f44f2f43d8fa7dbcba20232754190408b12e0369a3acc6b02c0530c268",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5044": {
+      "source_sha256": "ad053e301030695a1f059d835ef660d9dd0d4b038461181b284d8c5fb1fd892a",
+      "metric": "road",
+      "effective_sha256": "61e1ac68bc29f20006c67c162dd044985329c0a4e1ec0fde5b1a65d639dd22c4",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5045": {
+      "source_sha256": "2aa2bf7f4e2e5cb37bb6bb0e68e5c95da16a8f1d38b560fca1d1accd88e7f8b6",
+      "metric": "road",
+      "effective_sha256": "3ae6a26c0d0835999633bcf01779f47a71854052d05904dde9ae6a7194deff26",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5046": {
+      "source_sha256": "91b457ef8b9f729e51a581a52ac3479c1bed780427a684ff16c3d0e7918f4882",
+      "metric": "road",
+      "effective_sha256": "a12308bf6fc905052c20935387e19b748c797a490de10e02b9b8909472ac9e76",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5047": {
+      "source_sha256": "f4956acbc9ee34154ddb2e3851245b2bd66ab2d04ab3705a06592e30beff8ddf",
+      "metric": "road",
+      "effective_sha256": "560459b1870a1f46d3fb31a7b2faa399827ce42cdbdab7d18ee6cf1316aae1ce",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5048": {
+      "source_sha256": "3fecfa47e26027fa587270439d7c164d8c10cc9c85348a3628dde5089c5a05a3",
+      "metric": "road",
+      "effective_sha256": "880496b5db4303160a8a562847d38f47179cd4e9e62d2c0900d0f9431921a879",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5049": {
+      "source_sha256": "dc803e96f9dc4e718bc5ffbc07b299cf5f05e0d7d73c72dac083340645b1f6fd",
+      "metric": "road",
+      "effective_sha256": "82ef4e00dff2ddb3ef555aeb524897ba821b7bec11f601219691ab3f51a370b7",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5050": {
+      "source_sha256": "72ce3a1516a864f518246279d73357797b108c3858540fee164a99538bacfe04",
+      "metric": "road",
+      "effective_sha256": "a1fc6e82616453f250a591f52e99b1cf44ee6319f63e78e35e205dd544473303",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5051": {
+      "source_sha256": "4bdf332173964804391b9b881d484eab34ead7a7fc565335aa50fa1523b0c3e8",
+      "metric": "road",
+      "effective_sha256": "c874ac374fdf85babc4638b0cc79de73ae077c5bfa777a38bfb0ef3a7bb47c61",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5052": {
+      "source_sha256": "cdbe1b9f51cfdc7d6d1b3062fe6b97197a97fa49c37be4e8ab98e0da62173e28",
+      "metric": "road",
+      "effective_sha256": "d10aa17f3cebf309e9dc4b81c9a1c0f3872ce43f95ba696f4f2b41334226ced0",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5053": {
+      "source_sha256": "0b751e465acfbaf6ba1dabde575979d7ab0673b9b9afd1cffe6017ea9c8c39d3",
+      "metric": "road",
+      "effective_sha256": "3da8e46108845d1072153df5c219ec61e6dea0e251abcfa8aac716ed40dc139c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5054": {
+      "source_sha256": "5b36ad94717f375a47a72ef08556cb01fc9c340e4ba27e0ec9e315c9c85dd0b6",
+      "metric": "road",
+      "effective_sha256": "03d75ff4ab77dfb461126fda11dd4f3d94b42dc62e4ada50454efc8865d36f0e",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5055": {
+      "source_sha256": "157a53b75f7471982aa1fa85a96bb5eaf159ea595d4449c430f2ea7050c07c17",
+      "metric": "road",
+      "effective_sha256": "a612a82a7f1568e5a4d07878ec2e3175226f27f23525f03046cef450f3a1a90c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5056": {
+      "source_sha256": "5fc883e5059061072df644daf126f28d20b3692c4b4b33527e5bd2b7c9ffb29d",
+      "metric": "road",
+      "effective_sha256": "3460fa8b4d92e68a257b5cc354065b21fd1bc125e0491a4c7cf8eb571fd559f4",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5057": {
+      "source_sha256": "cec908bba7e1fa89add13c335a54338cb913cf41edc8a274893461fcd162907e",
+      "metric": "road",
+      "effective_sha256": "d65ab7dc8d85075007470c92774354398e9c46ce5fa5a7c0471615136fa84451",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5058": {
+      "source_sha256": "7f254664876320ba0d5d4291d14f09d57256716efcc6f62b3145ff33a5bde41d",
+      "metric": "road",
+      "effective_sha256": "fc7c1e1fa4f16a43ce6828b459660caa89e0541cd2127fad6059312a3f45d92d",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5059": {
+      "source_sha256": "40134cd2c45304454861b4a456b4a6a420c5c1cfb96ea6ea86dcee78e1129787",
+      "metric": "road",
+      "effective_sha256": "24f3f3775909391952f9291b75fc9bd8194413a05b72c73e9e8b03dea49471eb",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5060": {
+      "source_sha256": "fe4fd2ec03626dac6ac082c70a9c3a17446aef11e11cbf94e16b0b540de72b6d",
+      "metric": "road",
+      "effective_sha256": "affb035f7321f2ab0b019f3a02152bb20a6396d37040ab606db3b82bfa2952f3",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5061": {
+      "source_sha256": "9be4e3be75cfe4ef32bff4dec8ce8088a3d85726f083355267bef1b3461ab995",
+      "metric": "road",
+      "effective_sha256": "81dbf800c92d674aaf1d52ef8e1899208a427139c82684736202e15f63e1643b",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5062": {
+      "source_sha256": "9144f70fc729e772acde629a91020cac62ab54b1dbba62afea112e598199890a",
+      "metric": "road",
+      "effective_sha256": "95064e44f2c9ac8584ad066eccef54b4a235534ee5beffe45b4b209ebd33f996",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5063": {
+      "source_sha256": "fc3cb5627113e56aa6abc35201e283b6e8b396ba1947d0963e3ebce005e3990a",
+      "metric": "road",
+      "effective_sha256": "512547029390ccb30d9b394b7094fb061443b0a4248514b01b79d35c3fff2f0b",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5064": {
+      "source_sha256": "7995229ab022da5d27f86a8ce1401d0298dc78cc0717d4029279f8898e56724d",
+      "metric": "road",
+      "effective_sha256": "e1e10e56628d581e7710953b4b89e01226fda28def0203ab14bf0a992f4aab6f",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5065": {
+      "source_sha256": "d190557abde03b4efbfbd7c88f79d469b7fe00bd011ac0117734806b2ea646d7",
+      "metric": "road",
+      "effective_sha256": "5f80fa8b557769c008ccac6deea9c657f3e4320730125eb6897ce8ad0d1e77ca",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5066": {
+      "source_sha256": "b9661643aac3711db3431ed9e7509262b3e13a52a7b648124fb03c99d9b68e1f",
+      "metric": "road",
+      "effective_sha256": "00c3e2a6f5fd4987b9037303a1bdf128c1c7c09137a2523450250c54f3b27210",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5067": {
+      "source_sha256": "af80a389e77eb17316eba9b6940f104c2acfd6ed69b6dd10ac8286c57f2dfd3a",
+      "metric": "road",
+      "effective_sha256": "3abd60187452c7af91b66c08115d0768e3fe036e7cefbf0ef291aae7243188a7",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5068": {
+      "source_sha256": "f374806a0b8fae51bc17be68b0de515da557ae395dba0a51fddf4851c1433cf2",
+      "metric": "road",
+      "effective_sha256": "ccadb5b372d60e2180da24a54981341fa9879b7bd7444d06d1f048b442069d07",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5069": {
+      "source_sha256": "638d3a80e6189e7f587c2ad289c777fb2611c5c0ed5b7c9c65ae021df31b7f06",
+      "metric": "road",
+      "effective_sha256": "d898f1e72c575a282eb5bee5ef38543025c280f957e4cbf9ecf41b3b5996d2d6",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5070": {
+      "source_sha256": "3f9ea196164fb82861f3c2cc5cb0ddece187a79517dace89f61f97be3ab5391a",
+      "metric": "road",
+      "effective_sha256": "b74c6669c11da29342f6b1e2e8ab69f5a1da721e2015ceac8bc65d736ace7335",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5071": {
+      "source_sha256": "21b2dd5c62829b2c0a30782bef5528fc349669c9483a9d3e5b46467d5ea511a2",
+      "metric": "road",
+      "effective_sha256": "ae85076851be6f9bef45b66bd7c1a96064fa8481817197fa801f957b83f7bd5c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5072": {
+      "source_sha256": "4027710d5ea3c6b5d24d4da0a1221d80178d9a51f80eab8b4238c92115249191",
+      "metric": "road",
+      "effective_sha256": "42f203e1d45fb1febc7628bb533bf959ec1bb4783a5de540dd97c630be1bd35d",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5073": {
+      "source_sha256": "d856aa57d4a828e216214c91d1ad668e152d48f7ddbf6818542a3185f88d6d13",
+      "metric": "road",
+      "effective_sha256": "6764ce3bf754eba70b55f644431c3c083d1dd26b1abe4a7e4885170c19743e6b",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5074": {
+      "source_sha256": "1b68e8fd76d00123d5f280220c20874a67407faffab2e663591b5d1865e4172f",
+      "metric": "road",
+      "effective_sha256": "3c29df375885575b0ce95d4278a4ec003febbe059e7b3cc4a309b603f732fbeb",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5075": {
+      "source_sha256": "717c00645a5f44ef16dd17a683841667e37e714b5d442478a379a28e78eb1afc",
+      "metric": "road",
+      "effective_sha256": "0ab751768f2e3040d070290725a8db8ee63e7c300576650ec7dd7b12f244350a",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5076": {
+      "source_sha256": "60d83ebd38d0246a5222209e3d438e6df5f720b7650f9f26fe5c6af0d138bf61",
+      "metric": "road",
+      "effective_sha256": "295ab7c07669daf4cf825abc6a793fefc139b3f56e543f7bd70cf16e4b25519d",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5077": {
+      "source_sha256": "3ec435bc02809c20cb54d7ae8d9a80e65cf213c755cf4bd1d54f43e82b9a49da",
+      "metric": "road",
+      "effective_sha256": "e3985731c3916306f4d33d13b24d33b14dbd100addad6523a796483f3d222c70",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5078": {
+      "source_sha256": "ee10b4e06bb865b2df96c2a593a737295717f949cf8c7082d006d5a145345a7a",
+      "metric": "road",
+      "effective_sha256": "cac799d35475ea96b32a287a61586fd65c853addb02fe9f06ba3c12eac807968",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5079": {
+      "source_sha256": "9fed252f3f5e16ccb61d33d7514cd3b3a0965ece6def27cd0763630aec82ec2b",
+      "metric": "road",
+      "effective_sha256": "2e5cf0fffae7b5376a7596fd5a8b8736b46d860a4d0394a6b50d32e738442b75",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5080": {
+      "source_sha256": "0753901591629e3afd838b3549de9fa1deb436d630be51a77dc4a259283c213c",
+      "metric": "road",
+      "effective_sha256": "c850d8acae300017a0c099b0ec49c7fb2bfcafc0d467dc38458a0fc1c1a2aa54",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5081": {
+      "source_sha256": "29d7fc43588705cb32c7c382434e0c430952c5e5fe4ad9ff9b8e4544904ef62d",
+      "metric": "road",
+      "effective_sha256": "850d1fba55b60005e08ebfb8e2921e9cea667c2904fbafaed6fcdcc3fcc8abaa",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5082": {
+      "source_sha256": "2c5d99a9f67f54de2d87df42cc4a781934952a03030000b2e2480b6df8f56d72",
+      "metric": "road",
+      "effective_sha256": "e55610bc3f5ffdcae5e3cdce33f08d8a5d93dc0bdb575727cf0b156dd68854f5",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5083": {
+      "source_sha256": "aba199c5bd0207389727a6bf3b412655d79399e5be01ef73c0ee8de8e401fb56",
+      "metric": "road",
+      "effective_sha256": "93daa68c5883812b0a130e4525b14a71d0d112997692efa0e9d30602eb5b9a61",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5084": {
+      "source_sha256": "d61af7e6627eb01bfb2aefda12eb62815d869b29504e7f39ec2bb0a6220e6ad9",
+      "metric": "road",
+      "effective_sha256": "8d8c21f03f97bcfce2926efb1db19b64912e1699a2e35e97ff334b701ec77a51",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5085": {
+      "source_sha256": "b2ced284a0e48f69519c17e1f1ab3666947882c192e0c0e821347abfccdcba8a",
+      "metric": "road",
+      "effective_sha256": "73f9f07488a4f9353cc76e738991ea7dc79eedd868cda424b3ab3fb163376b7c",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5086": {
+      "source_sha256": "48cd8c5c9931360f2a21d127bd74e97284681e4a7d6a38505374017032157f0b",
+      "metric": "road",
+      "effective_sha256": "415a6f33b8ac3da96b5f35598fabd41bc438320dc856f0ff2de88c96466e09b6",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5087": {
+      "source_sha256": "cc3f054e7bc15d98fd8e3c59607857b7cff6590cd01240857255075e7ffda232",
+      "metric": "road",
+      "effective_sha256": "a5e4720f1e2ca88b9183c486fae81e937272ced8048c6779204958ffaaa124fa",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5088": {
+      "source_sha256": "f3f82c3f782cbf15b87ede8ba4c26c4032c25d376bfd43a03e0694f0bd743a08",
+      "metric": "road",
+      "effective_sha256": "9e17f8e7bac43b586f5d12ec129608edb3b9a4d0a267b3093a3baab060d93176",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5089": {
+      "source_sha256": "bd5b9775fb8eb3089f6ac8bb47c042502d83f557f6ca67d1705ab9609f3a0513",
+      "metric": "road",
+      "effective_sha256": "1220c84cab31488088ce47840c587093f1afcc25b1f2e6103dbe4c72a0de0e93",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5090": {
+      "source_sha256": "6b37d88d0c7a5ae4faf1e849b49a9bc58103cfe471629a8432fc6e1335907ae0",
+      "metric": "road",
+      "effective_sha256": "db9b60164da4d668881aecf95fd92c2d9b95c29b27c9919f342edb1be304bc09",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5091": {
+      "source_sha256": "1341e3d00d801fb48c0dedfa05f6a35a82e0787d0cf89f65fcbd3defe5e16a80",
+      "metric": "road",
+      "effective_sha256": "7966672ac853fd6f474f2ec5e4f28c23bbb9c81dbd7c5095515227a0e7a60a07",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5092": {
+      "source_sha256": "43644594d1b50b68bf5402e5f60cd8e865b9871735694c86082791dce89a1b51",
+      "metric": "road",
+      "effective_sha256": "5e2dce86fa01827630c657cad289507d85ca6c791a18916aa96936382a6cbf45",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5093": {
+      "source_sha256": "1fd46aac02a54053ad145b1be74d414f5d0762ddd4eb208477bcc02da2ee2b4a",
+      "metric": "road",
+      "effective_sha256": "9a5de9be197643a8406d5930afe32069ee581444110ea817d650fef0a5433c4d",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5094": {
+      "source_sha256": "23beebd4f770f3cdaf286bc3ae73187c966436d79bcae4f3fbef5f5cd7d92f39",
+      "metric": "road",
+      "effective_sha256": "e5fa14556944bbe0a103fa8a97a7032a11e1dd57f6127385f26f82f6cca565e4",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5095": {
+      "source_sha256": "0fda85b05a5310061cc18615aa22df35891a71a0ec83af1d0ae3276eaed0e4a4",
+      "metric": "road",
+      "effective_sha256": "3e12c7c369df40bbfa607e74b8a662c31c03b03212c0b6b3997db4f6321df5df",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5096": {
+      "source_sha256": "a2d9e895dd3022fdca81784c505b7cf6d88e57ba76e4c23a88fec8004f70c426",
+      "metric": "road",
+      "effective_sha256": "47e5629a42a042a91822fe7ac379dec41110803ac5b65393cc831e785163b80a",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5097": {
+      "source_sha256": "245d25fb5eead173637a9e9fa3eb7673f1c257ed5b4b8b77decb3fb7b6aefb5c",
+      "metric": "road",
+      "effective_sha256": "f3e761ba7f1cab6a705459b03b2e1ccfefe10f0c4f013173b510244210dc915a",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5098": {
+      "source_sha256": "a3fc1e3d5197997e047c46f9c8e03de4c4acf7ad75c48b0cea94ca6572539d95",
+      "metric": "road",
+      "effective_sha256": "9828cd9906fbf7aee677875296ed3752e62dcc3b9aa70dc78f2475f89c8575b8",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5099": {
+      "source_sha256": "77305d9c375a32fc82b691260102a10e49631902c46fa815afd3c7b3bba104dd",
+      "metric": "road",
+      "effective_sha256": "73ea983f8d923e63c4973acef62f984e6f808386f349a696990002e77de38917",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    },
+    "day_5100": {
+      "source_sha256": "0db3e1c9d471a1888743a2a8003c0ae949bc7ffecb3af9aefa2dea6e28f227ba",
+      "metric": "road",
+      "effective_sha256": "5f53915a51b51c863a992e3105aacb3a21bd332bb1c0fca9d49771d393c091e4",
+      "horizon_minutes": 960,
+      "min_stops_penalty_eur_per_customer": 500.0,
+      "volume_buffer": 0.1,
+      "max_stops_per_trip": 50,
+      "source_day_window": {
+        "day_start": "08:00",
+        "last_delivery_by": null,
+        "hard_day_end": "24:00"
+      }
+    }
+  },
+  "source_files": {
+    "solver.py": "27ae1c28befd931278dbfe7f7d61170cc42a9ce7817920287a0143ce97859bea",
+    "giant_tour.py": "ae38cae36a06a61db0fcd8d98d758648552b8ece319d3f1d29390c87eefcbb29",
+    "import_pso_dataset.py": "5e94bb010ad58c42e6e9d727f11833c716beb7882f8ebca529abeac62930900d",
+    "cross_trip_search.py": "bb006af8ab0118c5eb80e9f8fb12b4ded2a24dd8a05e246851df78b5416ff74f",
+    "trip_elimination.py": "a5d859034bc0767bfdd9994daf45e76e04a2c8800273e7f602d45847381607dd",
+    "run_benchmark_comparison.py": "a331bac86088ca9b8044d107eea6632c3bbefc858f0bfab03259d197a662d7c0",
+    "run_workday_shared_baseline.py": "f80e026b72d0d14452997cf2e2a9454a103fe2cd5605fa9520f227f37882d08c",
+    "run_workday_shared_pilot.py": "6f765860448b5784822e1451c950c2633d9b49c13495fc35b8f3855d655f153f",
+    "build_workday_suite.py": "73278bcd166c2f777865315e2cdf46be35727324ee652ac15f3a5181d8278717"
+  },
+  "day_rule_note": "Only time_horizon_minutes is enforced; source last-delivery metadata is not a modeled customer cutoff. Confirm common rules before claiming GA-PSO parity.",
+  "stopping_note": "Same population and generations required. Giant-tour runs cap at 20,013 evaluations. P32/G666 uses 20,012 plus at most one initialization repair. Actual evaluations and runtime are reported."
+}

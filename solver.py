@@ -167,12 +167,14 @@ def two_opt(route,d,passes=1):
         p=[0]+r+[0];prefix=[0.0]
         for k in range(len(p)-1):
             prefix.append(prefix[-1]+d[p[k+1]][p[k]]-d[p[k]][p[k+1]])
+        edges=[d[a][b] for a,b in zip(p,p[1:])]
+        ends=list(zip(range(len(r)),p[1:],p[2:],edges[1:],prefix[1:]))
         best_delta=-EPS;pair=None
         for i in range(len(r)-1):
-            for j in range(i+1,len(r)):
-                delta=(d[p[i]][p[j+1]]+d[p[i+1]][p[j+2]]
-                       -d[p[i]][p[i+1]]-d[p[j+1]][p[j+2]]
-                       +prefix[j+1]-prefix[i+1])
+            left,right=d[p[i]],d[p[i+1]]
+            first_edge,first_prefix=edges[i],prefix[i+1]
+            for j,last,after,last_edge,last_prefix in ends[i+1:]:
+                delta=left[last]+right[after]-first_edge-last_edge+last_prefix-first_prefix
                 if delta<best_delta:best_delta=delta;pair=(i,j)
         if pair is None:break
         i,j=pair;r[i:j+1]=reversed(r[i:j+1])
@@ -381,6 +383,24 @@ def candidate_metrics(candidate,horizon):
         **{key:candidate['cost'][key] for key in ('real_cost_eur','penalty_eur','total_eur')},
     }
 
+def _shared_road_day(inst):
+    """The imported PSO road fleet and day rules supported by the giant tour."""
+    road=inst.get('road_network')
+    if not isinstance(road,dict) or road.get('provider')!='pso_osm_matrix_import':
+        return False
+    model=inst['model']
+    if ('duration_matrix_s' not in inst or model.get('stop_count_mode','soft')!='soft'
+            or time_horizon(inst)==math.inf or model.get('last_delivery_by') is not None
+            or not model.get('multiple_sequential_trips',True) or not model.get('all_orders_available_at_time_zero',True)):
+        return False
+    fleet=sorted((v['type_id'],v['payload_kg'],v['volume_m3']) for v in inst['vehicles'])
+    if fleet!=[('caddy',680,3.1)]*2+[('man_tgl',5480,42.7)]+[('sprinter',1231,10.5)]*2:
+        return False
+    coords=inst.get('coordinates_km')
+    return (isinstance(coords,(list,tuple)) and len(coords)==len(inst['customers'])
+            and all(isinstance(p,(list,tuple)) and len(p)==2 and
+                    all(isinstance(x,(int,float)) and math.isfinite(x) for x in p) for p in coords))
+
 def solve(inst,seed=0,population=40,generations=100,objective='fuel_litres',method='ga',
           volume_buffer=None,cost_overrides=None,local_search=True,crossover_rate=0.9,
           heuristic_seed=True,evaluation_budget=None,audit=False,initial_transports=None,
@@ -397,6 +417,12 @@ def solve(inst,seed=0,population=40,generations=100,objective='fuel_litres',meth
     rate=horizon_penalty_eur_per_minute
     if rate is not None and (objective!='cost' or type(rate) not in (int,float) or not math.isfinite(rate) or rate<=0):
         raise ValueError('Horizon penalty requires the cost objective and a positive finite rate')
+    if (objective=='cost' and method=='ga' and fixed is not None and _shared_road_day(inst)
+            and local_search and heuristic_seed and initial_transports is None and not cost_overrides
+            and not (relocate or swap or dissolve)):
+        from giant_tour import search
+        buf=inst['model'].get('volume_buffer',0.0) if volume_buffer is None else volume_buffer
+        return search(inst,seed,population,generations,rate,buf,audit,crossover_rate,evaluation_budget)
     cross_trip=None
     if relocate or swap or dissolve:
         if objective!='cost' or method!='ga' or type(cross_trip_trials_per_generation) is not int or cross_trip_trials_per_generation<1:

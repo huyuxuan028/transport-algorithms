@@ -45,6 +45,28 @@ def resolve_dataset_dir(source_path):
         return src
     raise FileNotFoundError(f"Could not locate dataset files (params.json, orders.csv) in {source_path}")
 
+def neutral_groups(inst,d,buf,eps=0.0):
+    """Nearest-neighbour tour on the supplied metres, split round-robin by capacity."""
+    customers=inst['customers'];vehicles=inst['vehicles'];n=len(customers)-1
+    max_stops=inst['model'].get('max_stops_per_trip',50)
+    unvisited=set(range(1,n+1));cur=0;order=[]
+    while unvisited:
+        cur=min(unvisited,key=lambda j:d[cur][j]);order.append(cur);unvisited.remove(cur)
+    groups=[[] for _ in vehicles];i=k=0;empties=0
+    while i<n:
+        v=vehicles[k%len(vehicles)];w=vol=0.;trip=[]
+        while i<n and len(trip)<max_stops:
+            c=customers[order[i]]
+            if w+c['weight_kg']>v['payload_kg']+eps or vol+c['volume_m3']>v['volume_m3']*(1-buf)+eps:break
+            trip.append(order[i]);w+=c['weight_kg'];vol+=c['volume_m3'];i+=1
+        k+=1
+        if not trip:
+            empties+=1
+            if empties>=len(vehicles):raise ValueError(f'customer {order[i]} fits no vehicle under the volume buffer')
+            continue
+        empties=0;groups[(k-1)%len(vehicles)].append(trip)
+    return groups
+
 def convert(source,solver_dir=ROOT,name=None,seed=None,time_horizon_minutes=None,pso_solution=None,furniture_file=None):
     src=Path(source);ds=resolve_dataset_dir(src)
     params=json.loads((ds/'params.json').read_text(encoding='utf-8'))
@@ -131,23 +153,7 @@ def convert(source,solver_dir=ROOT,name=None,seed=None,time_horizon_minutes=None
     # neutral starting plan: nearest-neighbour tour, cut greedily by payload / buffered volume / max stops,
     # trips handed to the fixed fleet in turn (a vehicle that gets several trips drives them one after another)
     sys.path.insert(0,str(solver_dir));import solver
-    buf=inst['model']['volume_buffer'];max_stops=inst['model']['max_stops_per_trip']
-    unvisited=set(range(1,n+1));cur=0;order=[]
-    while unvisited:
-        cur=min(unvisited,key=lambda j:d[cur][j]);order.append(cur);unvisited.remove(cur)
-    groups=[[] for _ in vehicles];i=k=0;empties=0
-    while i<n:
-        v=vehicles[k%len(vehicles)];w=vol=0.;trip=[]
-        while i<n and len(trip)<max_stops:
-            c=customers[order[i]]
-            if w+c['weight_kg']>v['payload_kg'] or vol+c['volume_m3']>v['volume_m3']*(1-buf):break
-            trip.append(order[i]);w+=c['weight_kg'];vol+=c['volume_m3'];i+=1
-        k+=1
-        if not trip:
-            empties+=1
-            if empties>=len(vehicles):raise ValueError(f'customer {order[i]} fits no vehicle under the volume buffer')
-            continue
-        empties=0;groups[(k-1)%len(vehicles)].append(trip)
+    groups=neutral_groups(inst,d,inst['model']['volume_buffer'])
     inst['reference_transports']=solver.schedule(groups,inst,vehicles)
     inst['provenance']['reference_transports']='nearest-neighbour tour, greedy capacity split, round-robin fleet; neutral start for both teams'
 

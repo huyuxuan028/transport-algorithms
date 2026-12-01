@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from run_benchmark_comparison import check_road_policy,load_cases,run_one,summaries,verify_result
-from solver import schedule
+from solver import make_fleet,schedule
 from test_solver import ready
 
 
@@ -38,11 +38,21 @@ class ComparisonTests(unittest.TestCase):
 
     def test_both_ranking_arms_return_validated_plans(self):
         data = self.instance()
-        for arm in ('feasibility_first','horizon_penalty_5'):
-            with self.subTest(arm=arm):
-                result = run_one(data,0,arm,4,3)
-                final = verify_result(data,result,0,arm,4,3)
-                self.assertTrue(final['feasible'])
+        road = copy.deepcopy(data)
+        for vehicle,(kind,kg,volume) in zip(road['vehicle_types'],
+                [('caddy',680,3.1),('sprinter',1231,10.5),('man_tgl',5480,42.7)]):
+            vehicle.update(id=kind,payload_kg=kg,volume_m3=volume)
+        road['vehicles'] = make_fleet(road,[0,0,1,1,2])
+        road['model']['fleet_mix_is_decision'] = False
+        road.update(road_network={'provider':'pso_osm_matrix_import'},
+                    coordinates_km=[[i,0] for i in range(5)],duration_matrix_s=road['distance_matrix_m'])
+        del road['reference_transports']
+        for case in (data,road):
+            for arm in ('feasibility_first','horizon_penalty_5'):
+                with self.subTest(road=case is road,arm=arm):
+                    result = run_one(case,0,arm,4,3)
+                    final = verify_result(case,result,0,arm,4,3)
+                    self.assertTrue(final['feasible'])
 
     def test_stale_import_and_relaxed_hard_limits_are_rejected(self):
         data = self.instance()
